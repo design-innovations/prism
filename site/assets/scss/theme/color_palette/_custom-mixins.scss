@@ -1,0 +1,453 @@
+@mixin drop-shadow($shadow...) {
+    -webkit-box-shadow: $shadow;
+    -moz-box-shadow: $shadow;
+    box-shadow: $shadow;
+}
+
+@mixin cover-background($img-uri, $background-top:"center", $background-left:"center", $background-attachment:"scroll") {
+    background: url($img-uri) no-repeat unquote($background-top) unquote($background-left) unquote($background-attachment);
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+}
+
+@mixin alpha-attribute($attribute, $color, $background) {
+    $percent: alpha($color) * 100%;
+    $opaque: opacify($color, 1);
+    $solid-color: mix($opaque, $background, $percent);
+    #{$attribute}: $solid-color;
+    #{$attribute}: $color;
+}
+
+@mixin hr-image($url, $height:15px, $margin:1em 0, $horiz-position:50%) {
+    border: 0;
+    height: $height;
+    background: url($url) $horiz-position 0 no-repeat;
+    margin: $margin;
+}
+
+@mixin make-col-golden($grid-gutter-width) {
+    float: left;
+    position: relative;
+
+    // Prevent columns from collapsing when empty
+    min-height: 1px;
+
+    // Inner gutter via padding
+    padding-left: ($grid-gutter-width / 2);
+    padding-right: ($grid-gutter-width / 2);
+}
+
+@mixin type-setting($level) {
+    font-size: type-scale($level);
+    line-height: line-height($level);
+}
+
+@mixin background-focus($ratio, $bg, $box: 50) {
+    background-position-x: background-focus($ratio, $bg, $box);
+}
+
+// --------------------------------------------------------
+// arrows
+// --------------------------------------------------------
+// $direction: top, left, right, bottom, top-left, top-right, bottom-left, bottom-right
+// $color: hex, rgb or rbga
+// $size: px or em
+// @example
+// .element{
+//     @include arrow(top, #000, 50px);
+// }
+@mixin arrow($direction, $color, $size){
+    display: block;
+    height: 0;
+    width: 0;
+
+    @if $direction == 'top' {
+        border-left: $size solid transparent;
+        border-right: $size solid transparent;
+        border-bottom: $size solid $color;
+    }
+
+    @else if $direction == 'right' {
+        border-top: $size solid transparent;
+        border-bottom: $size solid transparent;
+        border-left: $size solid $color;
+    }
+
+    @else if $direction == 'bottom' {
+        border-top: $size solid $color;
+        border-right: $size solid transparent;
+        border-left: $size solid transparent;
+    }
+
+    @else if $direction == 'left' {
+        border-top: $size solid transparent;
+        border-right: $size solid $color;
+        border-bottom: $size solid transparent;
+    }
+
+    @else if $direction == 'top-left' {
+        border-top: $size solid $color;
+        border-right: $size solid transparent;
+    }
+
+    @else if $direction == 'top-right' {
+        border-top: $size solid $color;
+        border-left: $size solid transparent;
+    }
+
+    @else if $direction == 'bottom-left' {
+        border-bottom: $size solid $color;
+        border-right: $size solid transparent;
+    }
+
+    @else if $direction == 'bottom-right' {
+        border-bottom: $size solid $color;
+        border-left: $size solid transparent;
+    }
+}
+
+@mixin curvedarrow($direction, $color, $size) {
+    position: relative;
+    width: 0;
+    height: 0;
+
+    &:after {
+        content: "";
+        position: absolute;
+        border: 0 solid transparent;
+        top: -12px;
+        width: 12px;
+        height: 12px;
+    }
+
+    @if $direction == 'bottom' {
+        border-top: $size solid transparent;
+        border-right: $size solid $color;
+        -webkit-transform: rotate(10deg);
+        -moz-transform: rotate(10deg);
+        -ms-transform: rotate(10deg);
+        -o-transform: rotate(10deg);
+
+        &:after {
+            left: -$size;
+            border-top: 3px solid $color;
+            border-radius: 20px 0 0 0;
+            -webkit-transform: rotate(45deg);
+            -moz-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            -o-transform: rotate(45deg);
+        }
+    }
+
+    @if $direction == 'bottom' {
+        border-top: $size solid transparent;
+        border-right: $size solid $color;
+        -webkit-transform: rotate(10deg);
+        -moz-transform: rotate(10deg);
+        -ms-transform: rotate(10deg);
+        -o-transform: rotate(10deg);
+
+        &:after {
+            left: -$size;
+            border-top: 3px solid $color;
+            border-radius: 20px 0 0 0;
+            -webkit-transform: rotate(45deg);
+            -moz-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            -o-transform: rotate(45deg);
+        }
+    }
+}
+
+// https://codepen.io/thoughtleader/pen/zJKmt
+// * * *  VARIABLES * * *
+// width of the arrow (icon)
+$w: 40px;
+
+// height of the arrow (icon)
+$h: $w;
+
+// color of the arrow (icon)
+$c: #555;
+
+// * * * MIXINS * * *
+// body
+@mixin body( $width , $height , $top , $left ){
+    border: none;
+    background-color: $c;
+    height: $height;
+    width: $width;
+    top: $top;
+    left: $left;
+}
+
+@mixin clearBody{
+    border: none;
+    width: 0;
+    height: 0;
+}
+
+// arrow
+@mixin arrow( $width , $height , $top , $left, $way){
+    left: $left;
+    top: $top;
+    border-width: $height $width;
+    border-#{$way}-color: $c;
+}
+
+// bodyCurve
+@mixin bodyCurve( $width , $height, $top , $left, $border  ,$btop ,$bleft){
+    height: $height;
+    width: $width;
+    top: $top;
+    left: $left;
+
+    &:before {
+        @include border-radius(2000px);
+
+        border: $border solid $c;
+        height: $height*2 -$border*2;
+        width: $width*2 -$border*2;
+        top: $btop;
+        left: $bleft;
+    }
+}
+
+// * * * GENERAL CSS * * *
+/*
+.arrow{
+  width: $w;
+  height: $h;
+  position: relative;
+  display: inline-block;
+  margin: $h/4 $w/4;
+  //border:1px solid #EDB;
+
+  &:before,
+  &:after{
+    content:'';
+    border-color:transparent;
+    border-style:solid;
+    position: absolute;
+  }
+  .curve{
+    position: absolute;
+    overflow: hidden;
+    &:before{
+      content:'';
+      position:absolute;
+    }
+  }
+}
+
+// * * * ARROWS * * *
+// arrow-up
+.arrow-up{
+  &:before{ @include body(30%,50%,50%,50% - 30%/2);  }
+  &:after { @include arrow($w/2,$h/2,-50%,0,bottom); }
+}
+
+// arrow-right
+.arrow-right{
+  &:before{ @include body(50%,30%,50% - 30%/2,0); }
+  &:after { @include arrow($w/2,$h/2,0,50%,left); }
+}
+// arrow-down
+.arrow-down{
+  &:before{ @include body(30%,50%,0,50% - 30%/2); }
+  &:after { @include arrow($w/2,$h/2,50%,0,top);  }
+}
+
+// arrow-left
+.arrow-left{
+  &:before{ @include body(50%,30%,50% - 30%/2,50%); }
+  &:after { @include arrow($w/2,$h/2,0,-50%,right); }
+}
+// * * * CURVE RIGHT ARROW * * *
+// arrow-up
+.arrow-up.curve-right{
+  &:before{@include clearBody;}
+  .curve{@include bodyCurve(
+    $w*.65, $h*.5,
+    $h*.5, $w*.35,
+    $w/3.33,
+    -$w*.5 , 0 );}
+}
+// arrow-right
+.arrow-right.curve-right{
+  &:before{@include clearBody;}
+  .curve{@include bodyCurve(
+    $w*.5, $h*.65,
+    $h*.35, 0,
+    $w/3.33,
+    0, 0 );}
+}
+// arrow-down
+.arrow-down.curve-right{
+  &:before{@include clearBody;}
+  .curve{@include bodyCurve(
+    $w*.65, $h*.5,
+    0, 0,
+    $w/3.33,
+    0 , -$w*.65);}
+}
+// arrow-left
+.arrow-left.curve-right{
+  &:before{@include clearBody;}
+  .curve{@include bodyCurve(
+    $w*.5, $h*.65,
+    0, $w*.5,
+    $w/3.33,
+    -$h*.65, -$w*.5);}
+}
+// * * * CURVE LEFT ARROW * * *
+// arrow-up
+.arrow-up.curve-left{
+  &:before{@include clearBody;}
+  .curve{@include bodyCurve(
+    $w*.65, $h*.5,
+    $h*.5, 0,
+    $w/3.33,
+    -$h*.5 , -$w*.65 );}
+}
+// arrow-right
+.arrow-right.curve-left{
+  &:before{@include clearBody;}
+  .curve{@include bodyCurve(
+    $w*.5, $h*.65,
+    0, 0,
+    $w/3.33,
+    -$h*.65, 0 );}
+}
+// arrow-down
+.arrow-down.curve-left{
+  &:before{@include clearBody;}
+  .curve{@include bodyCurve(
+    $w*.65, $h*.5,
+    0, $w*.35,
+    $w/3.33,
+    0 , 0);}
+}
+// arrow-left
+.arrow-left.curve-left{
+  &:before{@include clearBody;}
+  .curve{@include bodyCurve(
+    $w*.5, $h*.65,
+    $h*.35, $w*.5,
+    $w/3.33,
+    0, -$w*.5);}
+}
+
+// * * * ARROW ANIMATE * * * (Just for fun)
+.arrow-animate{
+  -webkit-animation: spin 2s infinite linear;
+  margin-left:$w/2;
+
+  $h:$h*3+$h*1.25;
+  $w:$w*3+$w*1.25;
+
+  height: $h;
+  width: $w;
+  /*
+    i{
+    @include border-radius(2000px);
+    position: absolute;
+    top: $h*.115;
+    left:$h*.115;
+    width: $w*.57;
+    height: $h*.57;
+    border:$h*.1 solid rgba(255,0,0,.5);
+    z-index: 1000;
+  }*/
+/*
+  .arrow-item{
+    width: $w;
+    height: $h*.5;
+    position: absolute;
+    &:before{
+      content:'';
+      height: 0;
+      width: 0;
+      position: absolute;
+      border:$h*.18 solid transparent;
+    }
+
+    .curve{
+       height: $h*.42;
+       width: $w;
+        //background-color: rgba(255,0,0,.2);
+       &:before{
+         @include border-radius(2000px);
+         border:$w*.1 solid $c;
+         height:$h*.57;
+         width:$w*.57;
+         left:$w*.115;
+
+       }
+    }
+    &:first-child{
+      top:0;
+      left:0;
+      &:before{
+        border-top-color:$c;
+        bottom: -$h*.18;
+      }
+      .curve{
+        top: 0;
+        left: 0;
+        &:before{
+          top: $h*.115;
+        }
+      }
+    }
+    &:last-child{
+       top:$h/2;
+       left:0;
+       &:before{
+        border-bottom-color:$c;
+        top: -$h*0.2;
+        right:0;
+      }
+      .curve{
+        bottom: 0;
+        left: 0;
+        &:before{
+          bottom: $h*.115;
+        }
+      }
+    }
+  }
+}
+
+/* For spinning arrows
+@-webkit-keyframes spin {
+  0% {@include transform(rotate(0deg));}
+  100% {@include transform(rotate(-360deg));}
+}*/
+/*
+arrow {
+  width: $w;
+  height: $h;
+  position: relative;
+  display: inline-block;
+  margin: $h/4 $w/4;
+  //border:1px solid #EDB;
+
+  &:before,
+  &:after{
+    content:'';
+    border-color:transparent;
+    border-style:solid;
+    position: absolute;
+  }
+  .curve{
+    position: absolute;
+    overflow: hidden;
+    &:before{
+      content:'';
+      position:absolute;
+    }
+  }
+}*/

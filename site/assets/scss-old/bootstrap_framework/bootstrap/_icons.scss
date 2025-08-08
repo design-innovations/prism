@@ -1,0 +1,197 @@
+// Would like to update to code in http://jaydenseric.com/blog/fun-with-sass-and-font-icons
+
+//[class^="icon-"], [class*=" icon-"]
+.fonticon-envelope-o, .fonticon-check, .fonticon-print, .fonticon-twitter-single, .fonticon-facebook-single, .fonticon-google-plus-single, .fonticon-carat-down, .fonticon-carat-up, .fonticon-carat-left, .fonticon-carat-right, .fonticon-unsorted, .fonticon-sort-down, .fonticon-sort-up, .fonticon-youtube, .fonticon-icon-bag, .fonticon-icon-book, .fonticon-icon-facebook, .fonticon-icon-marker, .fonticon-icon-more, .fonticon-icon-twitter, .fonticon-icon-instagram
+{
+	font-family: 'icomoon-custom';
+	speak: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	line-height: 1;
+
+	/* Better Font Rendering =========== */
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.icon-envelope-o:before, .icon-check:before, .icon-print:before, .icon-twitter-single:before, .icon-facebook-single:before, .icon-google-plus-single:before, .icon-carat-down:before, .icon-carat-up:before, .icon-carat-left:before, .icon-carat-right:before, .icon-unsorted:before, .icon-sort-down:before, .icon-sort-up:before, .icon-youtube:before, .icon-icon-bag:before, .icon-icon-book:before, .icon-icon-facebook:before, .icon-icon-marker:before, .icon-icon-more:before, .icon-icon-twitter:before, .icon-icon-instagram:before
+{
+	font-family: 'icomoon-custom';
+	speak: none;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	line-height: 1;
+	color: inherit;
+
+	/* Better Font Rendering =========== */
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.fonticon-envelope-o,
+.icon-envelope-o:before {
+	content: "\f003";
+}
+.fonticon-check,
+.icon-check:before {
+	content: "\f00c";
+}
+.fonticon-print,
+.icon-print:before {
+	content: "\f02f";
+}
+.fonticon-twitter-single,
+.icon-twitter-single:before {
+	content: "\f099";
+}
+.fonticon-facebook-single,
+.icon-facebook-single:before {
+	content: "\f09a";
+}
+.fonticon-google-plus-single,
+.icon-google-plus-single:before {
+	content: "\f0d5";
+}
+.fonticon-carat-down,
+.icon-carat-down:before {
+	content: "\f0d7";
+}
+.fonticon-carat-up,
+.icon-caret-up:before {
+	content: "\f0d8";
+}
+.fonticon-carat-left,
+.icon-caret-left:before {
+	content: "\f0d9";
+}
+.fonticon-carat-right,
+.icon-caret-right:before {
+	content: "\f0da";
+}
+.fonticon-unsorted,
+.icon-unsorted:before {
+	content: "\f0dc";
+}
+.fonticon-sort-down,
+.icon-sort-down:before {
+	content: "\f0dd";
+}
+.fonticon-sort-up,
+.icon-sort-up:before {
+	content: "\f0de";
+}
+.fonticon-youtube,
+.icon-youtube:before {
+	content: "\f167";
+}
+.fonticon-icon-bag,
+.icon-icon-bag:before {
+	content: "\e600";
+}
+.fonticon-icon-book,
+.icon-icon-book:before {
+	content: "\e601";
+}
+.fonticon-icon-facebook,
+.icon-icon-facebook:before {
+	content: "\e602";
+}
+.fonticon-icon-instagram,
+.icon-icon-instagram:before {
+	content: "\e603";
+}
+.fonticon-icon-marker,
+.icon-icon-marker:before {
+	content: "\e604";
+}
+.fonticon-icon-more,
+.icon-icon-more:before {
+	content: "\e605";
+}
+.fonticon-icon-twitter,
+.icon-icon-twitter:before {
+	content: "\e606";
+}
+
+@mixin use-font-sprite () {
+	display: block;
+	font-family: 'icomoon-custom';
+	font-size: 3.15em;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: normal;
+	height: 100%;
+	line-height: 0.65;
+	text-align: center;
+	text-transform: none;
+	width: 2.5em;
+}
+@mixin fonticon($type) {
+	@if $type == 'envelope-o' {
+		content: "\f003";
+	}
+	@if $type == 'check' {
+		content: "\f00c";
+	}
+	@if $type == 'print' {
+		content: "\f02f";
+	}
+	@if $type == 'twitter-single' {
+		content: "\f099";
+	}
+	@if $type == 'facebook-single' {
+		content: "\f09a";
+	}
+	@if $type == 'google-plus' {
+		content: "\f0d5";
+	}
+	@if $type == 'carat-down' {
+		content: "\f0d7";
+	}
+	@if $type == 'carat-up' {
+		content: "\f0d8";
+	}
+	@if $type == 'carat-left' {
+		content: "\f0d9";
+	}
+	@if $type == 'carat-right' {
+		content: "\f0da";
+	}
+	@if $type == 'unsorted' {
+		content: "\f0dc";
+	}
+	@if $type == 'sort-down' {
+		content: "\f0dd";
+	}
+	@if $type == 'sort-up' {
+		content: "\f0de";
+	}
+	@if $type == 'youtube' {
+		content: "\f167";
+	}
+	@if $type == 'icon-bag' {
+		content: "\e600";
+	}
+	@if $type == 'icon-book' {
+		content: "\e601";
+	}
+	@if $type == 'icon-facebook' {
+		content: "\e602";
+	}
+	@if $type == 'icon-instagram' {
+		content: "\e603";
+	}
+	@if $type == 'icon-marker' {
+		content: "\e604";
+	}
+	@if $type == 'icon-more' {
+		content: "\e605";
+	}
+	@if $type == 'icon-twitter' {
+		content: "\e606";
+	}
+}

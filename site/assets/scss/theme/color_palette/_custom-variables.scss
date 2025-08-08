@@ -1,0 +1,181 @@
+@function dynamic-text-color($color) {
+    @if (lightness($color) > 50) {
+        @return #000000; // Lighter background, return dark color
+    }
+
+    @else {
+        @return #ffffff; // Darker background, return light color
+    }
+}
+
+//
+// Variables
+// --------------------------------------------------
+$body-background-color: hsla(24, 19%, 93%, 1);
+$body-background-image: url('../assets/images/repeating-background.jpg');
+$golden-ratio: 1.6180339887498948482;
+$golden-lg: (1 / $golden-ratio);
+$golden-sm: (1 - $golden-lg); // Auto color pallette based on https://tallys.github.io/color-theory/
+// Pick a starting color to mix with and select a hue between 0-360 (check the color wheel!)
+$red: hsl(355, 100%, 50%);
+$orange: hsl(20, 100%, 50%);
+$yellow: hsl(60, 100%, 50%);
+$green: hsl(120, 100%, 50%);
+$cyan: hsl(180, 100%, 50%);
+$blue: hsl(240, 100%, 50%);
+$violet: hsl(300, 100%, 50%); //$hue: 85!default;
+$brand: #4E5A8C;
+$main-color: hsl(hue($brand), 100%, 50%); // Find the hue 180 degrees away on the color wheel
+// Todo: monochromatic, split-complementary, analogous
+// Brand colors
+$brand-complement: complement($brand);
+$brand-triad-secondary: adjust_hue($brand, 120);
+$brand-triad-accent: adjust_hue($brand, -120);
+$brand-split-comp-secondary: adjust_hue($brand, 210);
+$brand-split-comp-accent: adjust_hue($brand, 150);
+$brand-analogous-secondary: adjust_hue($brand, 30);
+$brand-analogous-accent: adjust_hue($brand, -30);
+$brand-tetradic-l-accent: adjust_hue($brand, 60);
+$brand-tetradic-l-complement: $brand-complement;
+$brand-tetradic-l-oppos-accent: complement($brand-tetradic-l-accent);
+$brand-tetradic-r-accent: adjust_hue($brand, -60);
+$brand-tetradic-r-complement: $brand-complement;
+$brand-tetradic-r-oppos-accent: complement($brand-tetradic-r-accent);
+$brand-square-accent: adjust_hue($brand, -90);
+$brand-square-complement: $brand-complement;
+$brand-square-oppos-accent: adjust_hue($brand, 90); // Creating palletts from brand hue
+$complement: complement($main-color);
+$triad-secondary: adjust_hue($main-color, 120);
+$triad-accent: adjust_hue($main-color, -120);
+$split-comp-secondary: adjust_hue($main-color, 210);
+$split-comp-accent: adjust_hue($main-color, 150);
+$analogous-secondary: adjust_hue($main-color, 30);
+$analogous-accent: adjust_hue($main-color, -30);
+$tetradic-l-accent: adjust_hue($main-color, 60);
+$tetradic-l-complement: $complement;
+$tetradic-l-oppos-accent: complement($tetradic-l-accent);
+$tetradic-r-accent: adjust_hue($main-color, -60);
+$tetradic-r-complement: $complement;
+$tetradic-r-oppos-accent: complement($tetradic-r-accent);
+$square-accent: adjust_hue($main-color, -90);
+$square-complement: $complement;
+$square-oppos-accent: adjust_hue($main-color, 90);
+$main-harmony: harmonious-mix($complement, $main-color);
+$complement-harmony: harmonious-mix($main-harmony, $complement);
+$triad-secondary-harmony: harmonious-mix($main-harmony, $triad-secondary);
+$triad-accent-harmony: harmonious-mix($main-harmony, $triad-accent);
+$split-comp-secondary-harmony: harmonious-mix($main-harmony, $split-comp-secondary);
+$split-comp-accent-harmony: harmonious-mix($main-harmony, $split-comp-accent);
+$analogous-secondary-harmony: harmonious-mix($main-harmony, $analogous-secondary);
+$analogous-accent-harmony: harmonious-mix($main-harmony, $analogous-accent);
+$tetradic-l-accent-harmony: harmonious-mix($main-harmony, $tetradic-l-accent);
+$tetradic-l-complement-harmony: harmonious-mix($main-harmony, $tetradic-l-complement);
+$tetradic-l-oppos-accent-harmony: harmonious-mix($main-harmony, $tetradic-l-oppos-accent);
+$tetradic-r-accent-harmony: harmonious-mix($main-harmony, $tetradic-r-accent);
+$tetradic-r-complement-harmony: harmonious-mix($main-harmony, $tetradic-r-complement);
+$tetradic-r-oppos-accent-harmony: harmonious-mix($main-harmony, $tetradic-r-oppos-accent);
+$square-accent-harmony: harmonious-mix($main-harmony, $square-accent);
+$square-complement-harmony: harmonious-mix($main-harmony, $square-complement);
+$square-oppos-accent-harmony: harmonious-mix($main-harmony, $square-oppos-accent);
+$main-neutral: desaturate(mix-neutral($main-harmony), 18%);
+$main-neutral-med-dark: shade($main-neutral, 36.5%);
+$main-neutral-dark: shade($main-neutral, 66.5%);
+$main-neutral-light: tint($main-neutral, 66.5%);
+$main-neutral-lightest: tint($main-neutral, 86.5%);
+$main-neutral-med: tint($main-harmony, 32.5%);
+$complement-neutral: desaturate(mix-neutral($complement-harmony), 14%);
+$complement-neutral-dark: shade($complement-neutral, 66.5%);
+$complement-neutral-med-dark: shade($complement-neutral, 36.5%);
+$complement-neutral-light: tint($complement-neutral, 66.5%);
+$complement-neutral-lightest: tint($complement-neutral, 86.5%);
+$complement-neutral-med: tint($complement-harmony, 32.5%);
+$triad-secondary-neutral: desaturate(mix-neutral($triad-secondary-harmony), 14%);
+$triad-secondary-neutral-dark: shade($triad-secondary-neutral, 66.5%);
+$triad-secondary-neutral-med-dark: shade($triad-secondary-neutral, 36.5%);
+$triad-secondary-neutral-light: tint($triad-secondary-neutral, 66.5%);
+$triad-secondary-neutral-lightest: tint($triad-secondary-neutral, 86.5%);
+$triad-secondary-neutral-med: tint($triad-secondary-harmony, 32.5%);
+$triad-accent-neutral: desaturate(mix-neutral($triad-accent-harmony), 14%);
+$triad-accent-neutral-dark: shade($triad-accent-neutral, 66.5%);
+$triad-accent-neutral-med-dark: shade($triad-accent-neutral, 36.5%);
+$triad-accent-neutral-light: tint($triad-accent-neutral, 66.5%);
+$triad-accent-neutral-lightest: tint($triad-accent-neutral, 86.5%);
+$triad-accent-neutral-med: tint($triad-accent-harmony, 32.5%);
+$split-comp-secondary-neutral: desaturate(mix-neutral($split-comp-secondary-harmony), 14%);
+$split-comp-secondary-neutral-dark: shade($split-comp-secondary-neutral, 66.5%);
+$split-comp-secondary-neutral-med-dark: shade($split-comp-secondary-neutral, 36.5%);
+$split-comp-secondary-neutral-light: tint($split-comp-secondary-neutral, 66.5%);
+$split-comp-secondary-neutral-lightest: tint($split-comp-secondary-neutral, 86.5%);
+$split-comp-secondary-neutral-med: tint($split-comp-secondary-harmony, 32.5%);
+$split-comp-accent-neutral: desaturate(mix-neutral($split-comp-accent-harmony), 14%);
+$split-comp-accent-neutral-dark: shade($split-comp-accent-neutral, 66.5%);
+$split-comp-accent-neutral-med-dark: shade($split-comp-accent-neutral, 36.5%);
+$split-comp-accent-neutral-light: tint($split-comp-accent-neutral, 66.5%);
+$split-comp-accent-neutral-lightest: tint($split-comp-accent-neutral, 86.5%);
+$split-comp-accent-neutral-med: tint($split-comp-accent-harmony, 32.5%);
+$analogous-secondary-neutral: desaturate(mix-neutral($analogous-secondary-harmony), 14%);
+$analogous-secondary-neutral-dark: shade($analogous-secondary-neutral, 66.5%);
+$analogous-secondary-neutral-med-dark: shade($analogous-secondary-neutral, 36.5%);
+$analogous-secondary-neutral-light: tint($analogous-secondary-neutral, 66.5%);
+$analogous-secondary-neutral-lightest: tint($analogous-secondary-neutral, 86.5%);
+$analogous-secondary-neutral-med: tint($analogous-secondary-harmony, 32.5%);
+$analogous-accent-neutral: desaturate(mix-neutral($analogous-accent-harmony), 14%);
+$analogous-accent-neutral-dark: shade($analogous-accent-neutral, 66.5%);
+$analogous-accent-neutral-med-dark: shade($analogous-accent-neutral, 36.5%);
+$analogous-accent-neutral-light: tint($analogous-accent-neutral, 66.5%);
+$analogous-accent-neutral-lightest: tint($analogous-accent-neutral, 86.5%);
+$analogous-accent-neutral-med: tint($analogous-accent-harmony, 32.5%);
+$tetradic-l-accent-neutral: desaturate(mix-neutral($tetradic-l-accent-harmony), 14%);
+$tetradic-l-accent-neutral-dark: shade($tetradic-l-accent-neutral, 66.5%);
+$tetradic-l-accent-neutral-med-dark: shade($tetradic-l-accent-neutral, 36.5%);
+$tetradic-l-accent-neutral-light: tint($tetradic-l-accent-neutral, 66.5%);
+$tetradic-l-accent-neutral-lightest: tint($tetradic-l-accent-neutral, 86.5%);
+$tetradic-l-accent-neutral-med: tint($tetradic-l-accent-harmony, 32.5%);
+$tetradic-l-complement-neutral: desaturate(mix-neutral($tetradic-l-complement-harmony), 14%);
+$tetradic-l-complement-neutral-dark: shade($tetradic-l-complement-neutral, 66.5%);
+$tetradic-l-complement-neutral-med-dark: shade($tetradic-l-complement-neutral, 36.5%);
+$tetradic-l-complement-neutral-light: tint($tetradic-l-complement-neutral, 66.5%);
+$tetradic-l-complement-neutral-lightest: tint($tetradic-l-complement-neutral, 86.5%);
+$tetradic-l-complement-neutral-med: tint($tetradic-l-complement-harmony, 32.5%);
+$tetradic-l-oppos-accent-neutral: desaturate(mix-neutral($tetradic-l-oppos-accent-harmony), 14%);
+$tetradic-l-oppos-accent-neutral-dark: shade($tetradic-l-oppos-accent-neutral, 66.5%);
+$tetradic-l-oppos-accent-neutral-med-dark: shade($tetradic-l-oppos-accent-neutral, 36.5%);
+$tetradic-l-oppos-accent-neutral-light: tint($tetradic-l-oppos-accent-neutral, 66.5%);
+$tetradic-l-oppos-accent-neutral-lightest: tint($tetradic-l-oppos-accent-neutral, 86.5%);
+$tetradic-l-oppos-accent-neutral-med: tint($tetradic-l-oppos-accent-harmony, 32.5%);
+$tetradic-r-accent-neutral: desaturate(mix-neutral($tetradic-r-accent-harmony), 14%);
+$tetradic-r-accent-neutral-dark: shade($tetradic-r-accent-neutral, 66.5%);
+$tetradic-r-accent-neutral-med-dark: shade($tetradic-r-accent-neutral, 36.5%);
+$tetradic-r-accent-neutral-light: tint($tetradic-r-accent-neutral, 66.5%);
+$tetradic-r-accent-neutral-lightest: tint($tetradic-r-accent-neutral, 86.5%);
+$tetradic-r-accent-neutral-med: tint($tetradic-r-accent-harmony, 32.5%);
+$tetradic-r-complement-neutral: desaturate(mix-neutral($tetradic-r-complement-harmony), 14%);
+$tetradic-r-complement-neutral-dark: shade($tetradic-r-complement-neutral, 66.5%);
+$tetradic-r-complement-neutral-med-dark: shade($tetradic-r-complement-neutral, 36.5%);
+$tetradic-r-complement-neutral-light: tint($tetradic-r-complement-neutral, 66.5%);
+$tetradic-r-complement-neutral-lightest: tint($tetradic-r-complement-neutral, 86.5%);
+$tetradic-r-complement-neutral-med: tint($tetradic-r-complement-harmony, 32.5%);
+$tetradic-r-oppos-accent-neutral: desaturate(mix-neutral($tetradic-r-oppos-accent-harmony), 14%);
+$tetradic-r-oppos-accent-neutral-dark: shade($tetradic-r-oppos-accent-neutral, 66.5%);
+$tetradic-r-oppos-accent-neutral-med-dark: shade($tetradic-r-oppos-accent-neutral, 36.5%);
+$tetradic-r-oppos-accent-neutral-light: tint($tetradic-r-oppos-accent-neutral, 66.5%);
+$tetradic-r-oppos-accent-neutral-lightest: tint($tetradic-r-oppos-accent-neutral, 86.5%);
+$tetradic-r-oppos-accent-neutral-med: tint($tetradic-r-oppos-accent-harmony, 32.5%);
+$square-accent-neutral: desaturate(mix-neutral($square-accent-harmony), 14%);
+$square-accent-neutral-dark: shade($square-accent-neutral, 66.5%);
+$square-accent-neutral-med-dark: shade($square-accent-neutral, 36.5%);
+$square-accent-neutral-light: tint($square-accent-neutral, 66.5%);
+$square-accent-neutral-lightest: tint($square-accent-neutral, 86.5%);
+$square-accent-neutral-med: tint($square-accent-harmony, 32.5%);
+$square-complement-neutral: desaturate(mix-neutral($square-complement-harmony), 14%);
+$square-complement-neutral-dark: shade($square-complement-neutral, 66.5%);
+$square-complement-neutral-med-dark: shade($square-complement-neutral, 36.5%);
+$square-complement-neutral-light: tint($square-complement-neutral, 66.5%);
+$square-complement-neutral-lightest: tint($square-complement-neutral, 86.5%);
+$square-complement-neutral-med: tint($square-complement-harmony, 32.5%);
+$square-oppos-accent-neutral: desaturate(mix-neutral($square-oppos-accent-harmony), 14%);
+$square-oppos-accent-neutral-dark: shade($square-oppos-accent-neutral, 66.5%);
+$square-oppos-accent-neutral-med-dark: shade($square-oppos-accent-neutral, 36.5%);
+$square-oppos-accent-neutral-light: tint($square-oppos-accent-neutral, 66.5%);
+$square-oppos-accent-neutral-lightest: tint($square-oppos-accent-neutral, 86.5%);
+$square-oppos-accent-neutral-med: tint($square-oppos-accent-harmony, 32.5%);

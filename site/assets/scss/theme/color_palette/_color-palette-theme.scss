@@ -1,0 +1,1186 @@
+#color-samples {
+	h1 {
+		@extend .my-4;
+	}
+	h2 {
+		text-align: center;
+		font-size: 1.4em;
+		@extend .m-3;
+	}
+	.col, .col-3, .col-4, .col-6 {
+		@extend .d-flex;
+		@extend .justify-content-center;
+		flex-wrap: wrap;
+	}
+	.color-sample {
+		height: 90px;
+		width: 90px;
+		display: flex;
+		justify-content: center;
+		flex-direction: column;
+		text-align: center;
+		@extend .rounded-circle;
+		font-size: .65rem;
+		@extend .m-1;
+		padding: 4px;
+	}
+	.secondary-row .color-sample {
+		height: 64px;
+		width: 64px;
+		font-size: .5rem;
+	}
+
+	/* Main Color */
+	.main-color {
+		background: $main-color;
+		color: dynamic-text-color($main-color);
+		&:before {
+			content: "main-color";
+		}
+	}
+	.main-harmony {
+		background: $main-harmony;
+		color: dynamic-text-color($main-harmony);
+		&:before {
+			content: "main-harmony";
+		}
+	}
+	.main-neutral {
+		background: $main-neutral;
+		color: dynamic-text-color($main-neutral);
+		&:before {
+			content: "main-neutral";
+		}
+	}
+	.main-neutral-dark {
+		background: $main-neutral-dark;
+		color: dynamic-text-color($main-neutral-dark);
+		&:before {
+			content: "main-neutral-dark";
+		}
+	}
+	.main-neutral-med-dark {
+		background: $main-neutral-med-dark;
+		color: dynamic-text-color($main-neutral-med-dark);
+		&:before {
+			content: "main-neutral-med-dark";
+		}
+	}
+	.main-neutral-med {
+		background: $main-neutral-med;
+		color: dynamic-text-color($main-neutral-med);
+		&:before {
+			content: "main-neutral-med";
+		}
+	}
+	.main-neutral-light {
+		background: $main-neutral-light;
+		color: dynamic-text-color($main-neutral-light);
+		&:before {
+			content: "main-neutral-light";
+		}
+	}
+	.main-neutral-lightest {
+		background: $main-neutral-lightest;
+		color: dynamic-text-color($main-neutral-lightest);
+		&:before {
+			content: "main-neutral-lightest";
+		}
+	}
+
+	/* Complementary */
+	.complement {
+		background: $complement;
+		color: dynamic-text-color($complement);
+		&:before {
+			content: "complement";
+		}
+	}
+	.complement-harmony {
+		background: $complement-harmony;
+		color: dynamic-text-color($complement-harmony);
+		&:before {
+			content: "complement-harmony";
+		}
+	}
+	.complement-neutral {
+		background: $complement-neutral;
+		color: dynamic-text-color($complement-neutral);
+		&:before {
+			content: "complement-neutral";
+		}
+	}
+	.complement-neutral-dark {
+		background: $complement-neutral-dark;
+		color: dynamic-text-color($complement-neutral-dark);
+		&:before {
+			content: "complement-neutral-dark";
+		}
+	}
+	.complement-neutral-med {
+		background: $complement-neutral-med;
+		color: dynamic-text-color($complement-neutral-med);
+		&:before {
+			content: "complement-neutral-med";
+		}
+	}
+	.complement-neutral-med-dark {
+		background: $complement-neutral-med-dark;
+		color: dynamic-text-color($complement-neutral-med-dark);
+		&:before {
+			content: "complement-neutral-med-dark";
+		}
+	}
+	.complement-neutral-light {
+		background: $complement-neutral-light;
+		color: dynamic-text-color($complement-neutral-light);
+		&:before {
+			content: "complement-neutral-light";
+		}
+	}
+	.complement-neutral-lightest {
+		background: $complement-neutral-lightest;
+		color: dynamic-text-color($complement-neutral-lightest);
+		&:before {
+			content: "complement-neutral-lightest";
+		}
+	}
+
+	/* Triad */
+	.triad-secondary {
+		background: $triad-secondary;
+		color: dynamic-text-color($triad-secondary);
+		&:before {
+			content: "triad-secondary";
+		}
+	}
+	.triad-secondary-harmony {
+		background: $triad-secondary-harmony;
+		color: dynamic-text-color($triad-secondary-harmony);
+		&:before {
+			content: "triad-secondary-harmony";
+		}
+	}
+	.triad-secondary-neutral {
+		background: $triad-secondary-neutral;
+		color: dynamic-text-color($triad-secondary-neutral);
+		&:before {
+			content: "triad-secondary-neutral";
+		}
+	}
+	.triad-secondary-neutral-dark {
+		background: $triad-secondary-neutral-dark;
+		color: dynamic-text-color($triad-secondary-neutral-dark);
+		&:before {
+			content: "triad-secondary-neutral-dark";
+		}
+	}
+	.triad-secondary-neutral-med {
+		background: $triad-secondary-neutral-med;
+		color: dynamic-text-color($triad-secondary-neutral-med);
+		&:before {
+			content: "triad-secondary-neutral-med";
+		}
+	}
+	.triad-secondary-neutral-med-dark {
+		background: $triad-secondary-neutral-med-dark;
+		color: dynamic-text-color($triad-secondary-neutral-med-dark);
+		&:before {
+			content: "triad-secondary-neutral-med-dark";
+		}
+	}
+	.triad-secondary-neutral-light {
+		background: $triad-secondary-neutral-light;
+		color: dynamic-text-color($triad-secondary-neutral-light);
+		&:before {
+			content: "triad-secondary-neutral-light";
+		}
+	}
+	.triad-secondary-neutral-lightest {
+		background: $triad-secondary-neutral-lightest;
+		color: dynamic-text-color($triad-secondary-neutral-lightest);
+		&:before {
+			content: "triad-secondary-neutral-lightest";
+		}
+	}
+
+	.triad-accent {
+		background: $triad-accent;
+		color: dynamic-text-color($triad-accent);
+		&:before {
+			content: "triad-accent";
+		}
+	}
+	.triad-accent-harmony {
+		background: $triad-accent-harmony;
+		color: dynamic-text-color($triad-accent-harmony);
+		&:before {
+			content: "triad-accent-harmony";
+		}
+	}
+	.triad-accent-neutral {
+		background: $triad-accent-neutral;
+		color: dynamic-text-color($triad-accent-neutral);
+		&:before {
+			content: "triad-accent-neutral";
+		}
+	}
+	.triad-accent-neutral-dark {
+		background: $triad-accent-neutral-dark;
+		color: dynamic-text-color($triad-accent-neutral-dark);
+		&:before {
+			content: "triad-accent-neutral-dark";
+		}
+	}
+	.triad-accent-neutral-med {
+		background: $triad-accent-neutral-med;
+		color: dynamic-text-color($triad-accent-neutral-med);
+		&:before {
+			content: "triad-accent-neutral-med";
+		}
+	}
+	.triad-accent-neutral-med-dark {
+		background: $triad-accent-neutral-med-dark;
+		color: dynamic-text-color($triad-accent-neutral-med-dark);
+		&:before {
+			content: "triad-accent-neutral-med-dark";
+		}
+	}
+	.triad-accent-neutral-light {
+		background: $triad-accent-neutral-light;
+		color: dynamic-text-color($triad-accent-neutral-light);
+		&:before {
+			content: "triad-accent-neutral-light";
+		}
+	}
+	.triad-accent-neutral-lightest {
+		background: $triad-accent-neutral-lightest;
+		color: dynamic-text-color($triad-accent-neutral-lightest);
+		&:before {
+			content: "triad-accent-neutral-lightest";
+		}
+	}
+
+	/* Split Complementary */
+	.split-comp-accent {
+		background: $split-comp-accent;
+		color: dynamic-text-color($split-comp-accent);
+		&:before {
+			content: "split-comp-accent";
+		}
+	}
+	.split-comp-accent-harmony {
+		background: $split-comp-accent-harmony;
+		color: dynamic-text-color($split-comp-accent-harmony);
+		&:before {
+			content: "split-comp-accent-harmony";
+		}
+	}
+	.split-comp-accent-neutral {
+		background: $split-comp-accent-neutral;
+		color: dynamic-text-color($split-comp-accent-neutral);
+		&:before {
+			content: "split-comp-accent-neutral";
+		}
+	}
+	.split-comp-accent-neutral-dark {
+		background: $split-comp-accent-neutral-dark;
+		color: dynamic-text-color($split-comp-accent-neutral-dark);
+		&:before {
+			content: "split-comp-accent-neutral-dark";
+		}
+	}
+	.split-comp-accent-neutral-med {
+		background: $split-comp-accent-neutral-med;
+		color: dynamic-text-color($split-comp-accent-neutral-med);
+		&:before {
+			content: "split-comp-accent-neutral-med";
+		}
+	}
+	.split-comp-accent-neutral-med-dark {
+		background: $split-comp-accent-neutral-med-dark;
+		color: dynamic-text-color($split-comp-accent-neutral-med-dark);
+		&:before {
+			content: "split-comp-accent-neutral-med-dark";
+		}
+	}
+	.split-comp-accent-neutral-light {
+		background: $split-comp-accent-neutral-light;
+		color: dynamic-text-color($split-comp-accent-neutral-light);
+		&:before {
+			content: "split-comp-accent-neutral-light";
+		}
+	}
+	.split-comp-accent-neutral-lightest {
+		background: $split-comp-accent-neutral-lightest;
+		color: dynamic-text-color($split-comp-accent-neutral-lightest);
+		&:before {
+			content: "split-comp-accent-neutral-lightest";
+		}
+	}
+	.split-comp-secondary {
+		background: $split-comp-secondary;
+		color: dynamic-text-color($split-comp-secondary);
+		&:before {
+			content: "split-comp-secondary";
+		}
+	}
+	.split-comp-secondary-harmony {
+		background: $split-comp-secondary-harmony;
+		color: dynamic-text-color($split-comp-secondary-harmony);
+		&:before {
+			content: "split-comp-secondary-harmony";
+		}
+	}
+	.split-comp-secondary-neutral {
+		background: $split-comp-secondary-neutral;
+		color: dynamic-text-color($split-comp-secondary-neutral);
+		&:before {
+			content: "split-comp-secondary-neutral";
+		}
+	}
+	.split-comp-secondary-neutral-dark {
+		background: $split-comp-secondary-neutral-dark;
+		color: dynamic-text-color($split-comp-secondary-neutral-dark);
+		&:before {
+			content: "split-comp-secondary-neutral-dark";
+		}
+	}
+	.split-comp-secondary-neutral-med {
+		background: $split-comp-secondary-neutral-med;
+		color: dynamic-text-color($split-comp-secondary-neutral-med);
+		&:before {
+			content: "split-comp-secondary-neutral-med";
+		}
+	}
+	.split-comp-secondary-neutral-med-dark {
+		background: $split-comp-secondary-neutral-med-dark;
+		color: dynamic-text-color($split-comp-secondary-neutral-med-dark);
+		&:before {
+			content: "split-comp-secondary-neutral-med-dark";
+		}
+	}
+	.split-comp-secondary-neutral-light {
+		background: $split-comp-secondary-neutral-light;
+		color: dynamic-text-color($split-comp-secondary-neutral-light);
+		&:before {
+			content: "split-comp-secondary-neutral-light";
+		}
+	}
+	.split-comp-secondary-neutral-lightest {
+		background: $split-comp-secondary-neutral-lightest;
+		color: dynamic-text-color($split-comp-secondary-neutral-lightest);
+		&:before {
+			content: "split-comp-secondary-neutral-lightest";
+		}
+	}
+
+	/* Analogous */
+	.analogous-accent {
+		background: $analogous-accent;
+		color: dynamic-text-color($analogous-accent);
+		&:before {
+			content: "analogous-accent";
+		}
+	}
+	.analogous-accent-harmony {
+		background: $analogous-accent-harmony;
+		color: dynamic-text-color($analogous-accent-harmony);
+		&:before {
+			content: "analogous-accent-harmony";
+		}
+	}
+	.analogous-accent-neutral {
+		background: $analogous-accent-neutral;
+		color: dynamic-text-color($analogous-accent-neutral);
+		&:before {
+			content: "analogous-accent-neutral";
+		}
+	}
+	.analogous-accent-neutral-dark {
+		background: $analogous-accent-neutral-dark;
+		color: dynamic-text-color($analogous-accent-neutral-dark);
+		&:before {
+			content: "analogous-accent-neutral-dark";
+		}
+	}
+	.analogous-accent-neutral-med {
+		background: $analogous-accent-neutral-med;
+		color: dynamic-text-color($analogous-accent-neutral-med);
+		&:before {
+			content: "analogous-accent-neutral-med";
+		}
+	}
+	.analogous-accent-neutral-med-dark {
+		background: $analogous-accent-neutral-med-dark;
+		color: dynamic-text-color($analogous-accent-neutral-med-dark);
+		&:before {
+			content: "analogous-accent-neutral-med-dark";
+		}
+	}
+	.analogous-accent-neutral-light {
+		background: $analogous-accent-neutral-light;
+		color: dynamic-text-color($analogous-accent-neutral-light);
+		&:before {
+			content: "analogous-accent-neutral-light";
+		}
+	}
+	.analogous-accent-neutral-lightest {
+		background: $analogous-accent-neutral-lightest;
+		color: dynamic-text-color($analogous-accent-neutral-lightest);
+		&:before {
+			content: "analogous-accent-neutral-lightest";
+		}
+	}
+
+	.analogous-secondary {
+		background: $analogous-secondary;
+		color: dynamic-text-color($analogous-secondary);
+		&:before {
+			content: "analogous-secondary";
+		}
+	}
+	.analogous-secondary-harmony {
+		background: $analogous-secondary-harmony;
+		color: dynamic-text-color($analogous-secondary-harmony);
+		&:before {
+			content: "analogous-secondary-harmony";
+		}
+	}
+	.analogous-secondary-neutral {
+		background: $analogous-secondary-neutral;
+		color: dynamic-text-color($analogous-secondary-neutral);
+		&:before {
+			content: "analogous-secondary-neutral";
+		}
+	}
+	.analogous-secondary-neutral-dark {
+		background: $analogous-secondary-neutral-dark;
+		color: dynamic-text-color($analogous-secondary-neutral-dark);
+		&:before {
+			content: "analogous-secondary-neutral-dark";
+		}
+	}
+	.analogous-secondary-neutral-med {
+		background: $analogous-secondary-neutral-med;
+		color: dynamic-text-color($analogous-secondary-neutral-med);
+		&:before {
+			content: "analogous-secondary-neutral-med";
+		}
+	}
+	.analogous-secondary-neutral-med-dark {
+		background: $analogous-secondary-neutral-med-dark;
+		color: dynamic-text-color($analogous-secondary-neutral-med-dark);
+		&:before {
+			content: "analogous-secondary-neutral-med-dark";
+		}
+	}
+	.analogous-secondary-neutral-light {
+		background: $analogous-secondary-neutral-light;
+		color: dynamic-text-color($analogous-secondary-neutral-light);
+		&:before {
+			content: "analogous-secondary-neutral-light";
+		}
+	}
+	.analogous-secondary-neutral-lightest {
+		background: $analogous-secondary-neutral-lightest;
+		color: dynamic-text-color($analogous-secondary-neutral-lightest);
+		&:before {
+			content: "analogous-secondary-neutral-lightest";
+		}
+	}
+
+	.analogous-accent-color {
+		background: $analogous-accent;
+		color: dynamic-text-color($analogous-accent);
+		&:before {
+			content: "analogous-accent";
+		}
+	}
+	.analogous-accent-harmony {
+		background: $analogous-accent-harmony;
+		color: dynamic-text-color($analogous-accent-harmony);
+		&:before {
+			content: "analogous-accent-harmony";
+		}
+	}
+	.analogous-accent-neutral {
+		background: $analogous-accent-neutral;
+		color: dynamic-text-color($analogous-accent-neutral);
+		&:before {
+			content: "analogous-accent-neutral";
+		}
+	}
+	.analogous-accent-neutral-dark {
+		background: $analogous-accent-neutral-dark;
+		color: dynamic-text-color($analogous-accent-neutral-dark);
+		&:before {
+			content: "analogous-accent-neutral-dark";
+		}
+	}
+	.analogous-accent-neutral-med {
+		background: $analogous-accent-neutral-med;
+		color: dynamic-text-color($analogous-accent-neutral-med);
+		&:before {
+			content: "analogous-accent-neutral-med";
+		}
+	}
+	.analogous-accent-neutral-med-dark {
+		background: $analogous-accent-neutral-med-dark;
+		color: dynamic-text-color($analogous-accent-neutral-med-dark);
+		&:before {
+			content: "analogous-accent-neutral-med-dark";
+		}
+	}
+	.analogous-accent-neutral-light {
+		background: $analogous-accent-neutral-light;
+		color: dynamic-text-color($analogous-accent-neutral-light);
+		&:before {
+			content: "analogous-accent-neutral-light";
+		}
+	}
+	.analogous-accent-neutral-lightest {
+		background: $analogous-accent-neutral-lightest;
+		color: dynamic-text-color($analogous-accent-neutral-lightest);
+		&:before {
+			content: "analogous-accent-neutral-lightest";
+		}
+	}
+
+	/* Tetradic (Rectangle) Moving Left */
+	.tetradic-l-accent {
+		background: $tetradic-l-accent;
+		color: dynamic-text-color($tetradic-l-accent);
+		&:before {
+			content: "tetradic-l-accent";
+		}
+	}
+	.tetradic-l-accent-harmony {
+		background: $tetradic-l-accent-harmony;
+		color: dynamic-text-color($tetradic-l-accent-harmony);
+		&:before {
+			content: "tetradic-l-accent-harmony";
+		}
+	}
+	.tetradic-l-accent-neutral {
+		background: $tetradic-l-accent-neutral;
+		color: dynamic-text-color($tetradic-l-accent-neutral);
+		&:before {
+			content: "tetradic-l-accent-neutral";
+		}
+	}
+	.tetradic-l-accent-neutral-dark {
+		background: $tetradic-l-accent-neutral-dark;
+		color: dynamic-text-color($tetradic-l-accent-neutral-dark);
+		&:before {
+			content: "tetradic-l-accent-neutral-dark";
+		}
+	}
+	.tetradic-l-accent-neutral-med {
+		background: $tetradic-l-accent-neutral-med;
+		color: dynamic-text-color($tetradic-l-accent-neutral-med);
+		&:before {
+			content: "tetradic-l-accent-neutral-med";
+		}
+	}
+	.tetradic-l-accent-neutral-med-dark {
+		background: $tetradic-l-accent-neutral-med-dark;
+		color: dynamic-text-color($tetradic-l-accent-neutral-med-dark);
+		&:before {
+			content: "tetradic-l-accent-neutral-med-dark";
+		}
+	}
+	.tetradic-l-accent-neutral-light {
+		background: $tetradic-l-accent-neutral-light;
+		color: dynamic-text-color($tetradic-l-accent-neutral-light);
+		&:before {
+			content: "tetradic-l-accent-neutral-light";
+		}
+	}
+	.tetradic-l-accent-neutral-lightest {
+		background: $tetradic-l-accent-neutral-lightest;
+		color: dynamic-text-color($tetradic-l-accent-neutral-lightest);
+		&:before {
+			content: "tetradic-l-accent-neutral-lightest";
+		}
+	}
+
+	.tetradic-l-complement {
+		background: $tetradic-l-complement;
+		color: dynamic-text-color($tetradic-l-complement);
+		&:before {
+			content: "tetradic-l-complement";
+		}
+	}
+	.tetradic-l-complement-harmony {
+		background: $tetradic-l-complement-harmony;
+		color: dynamic-text-color($tetradic-l-complement-harmony);
+		&:before {
+			content: "tetradic-l-complement-harmony";
+		}
+	}
+	.tetradic-l-complement-neutral {
+		background: $tetradic-l-complement-neutral;
+		color: dynamic-text-color($tetradic-l-complement-neutral);
+		&:before {
+			content: "tetradic-l-complement-neutral";
+		}
+	}
+	.tetradic-l-complement-neutral-dark {
+		background: $tetradic-l-complement-neutral-dark;
+		color: dynamic-text-color($tetradic-l-complement-neutral-dark);
+		&:before {
+			content: "tetradic-l-complement-neutral-dark";
+		}
+	}
+	.tetradic-l-complement-neutral-med {
+		background: $tetradic-l-complement-neutral-med;
+		color: dynamic-text-color($tetradic-l-complement-neutral-med);
+		&:before {
+			content: "tetradic-l-complement-neutral-med";
+		}
+	}
+	.tetradic-l-complement-neutral-med-dark {
+		background: $tetradic-l-complement-neutral-med-dark;
+		color: dynamic-text-color($tetradic-l-complement-neutral-med-dark);
+		&:before {
+			content: "tetradic-l-complement-neutral-med-dark";
+		}
+	}
+	.tetradic-l-complement-neutral-light {
+		background: $tetradic-l-complement-neutral-light;
+		color: dynamic-text-color($tetradic-l-complement-neutral-light);
+		&:before {
+			content: "tetradic-l-complement-neutral-light";
+		}
+	}
+	.tetradic-l-complement-neutral-lightest {
+		background: $tetradic-l-complement-neutral-lightest;
+		color: dynamic-text-color($tetradic-l-complement-neutral-lightest);
+		&:before {
+			content: "tetradic-l-complement-neutral-lightest";
+		}
+	}
+
+	.tetradic-l-oppos-accent {
+		background: $tetradic-l-oppos-accent;
+		color: dynamic-text-color($tetradic-l-oppos-accent);
+		&:before {
+			content: "tetradic-l-oppos-accent";
+		}
+	}
+	.tetradic-l-oppos-accent-harmony {
+		background: $tetradic-l-oppos-accent-harmony;
+		color: dynamic-text-color($tetradic-l-oppos-accent-harmony);
+		&:before {
+			content: "tetradic-l-oppos-accent-harmony";
+		}
+	}
+	.tetradic-l-oppos-accent-neutral {
+		background: $tetradic-l-oppos-accent-neutral;
+		color: dynamic-text-color($tetradic-l-oppos-accent-neutral);
+		&:before {
+			content: "tetradic-l-oppos-accent-neutral";
+		}
+	}
+	.tetradic-l-oppos-accent-neutral-dark {
+		background: $tetradic-l-oppos-accent-neutral-dark;
+		color: dynamic-text-color($tetradic-l-oppos-accent-neutral-dark);
+		&:before {
+			content: "tetradic-l-oppos-accent-neutral-dark";
+		}
+	}
+	.tetradic-l-oppos-accent-neutral-med {
+		background: $tetradic-l-oppos-accent-neutral-med;
+		color: dynamic-text-color($tetradic-l-oppos-accent-neutral-med);
+		&:before {
+			content: "tetradic-l-oppos-accent-neutral-med";
+		}
+	}
+	.tetradic-l-oppos-accent-neutral-med-dark {
+		background: $tetradic-l-oppos-accent-neutral-med-dark;
+		color: dynamic-text-color($tetradic-l-oppos-accent-neutral-med-dark);
+		&:before {
+			content: "tetradic-l-oppos-accent-neutral-med-dark";
+		}
+	}
+	.tetradic-l-oppos-accent-neutral-light {
+		background: $tetradic-l-oppos-accent-neutral-light;
+		color: dynamic-text-color($tetradic-l-oppos-accent-neutral-light);
+		&:before {
+			content: "tetradic-l-oppos-accent-neutral-light";
+		}
+	}
+	.tetradic-l-oppos-accent-neutral-lightest {
+		background: $tetradic-l-oppos-accent-neutral-lightest;
+		color: dynamic-text-color($tetradic-l-oppos-accent-neutral-lightest);
+		&:before {
+			content: "tetradic-l-oppos-accent-neutral-lightest";
+		}
+	}
+
+	/* Tetradic (Rectangle) Moving Right */
+	.tetradic-r-accent {
+		background: $tetradic-r-accent;
+		color: dynamic-text-color($tetradic-r-accent);
+		&:before {
+			content: "tetradic-r-accent";
+		}
+	}
+	.tetradic-r-accent-harmony {
+		background: $tetradic-r-accent-harmony;
+		color: dynamic-text-color($tetradic-r-accent-harmony);
+		&:before {
+			content: "tetradic-r-accent-harmony";
+		}
+	}
+	.tetradic-r-accent-neutral {
+		background: $tetradic-r-accent-neutral;
+		color: dynamic-text-color($tetradic-r-accent-neutral);
+		&:before {
+			content: "tetradic-r-accent-neutral";
+		}
+	}
+	.tetradic-r-accent-neutral-dark {
+		background: $tetradic-r-accent-neutral-dark;
+		color: dynamic-text-color($tetradic-r-accent-neutral-dark);
+		&:before {
+			content: "tetradic-r-accent-neutral-dark";
+		}
+	}
+	.tetradic-r-accent-neutral-med {
+		background: $tetradic-r-accent-neutral-med;
+		color: dynamic-text-color($tetradic-r-accent-neutral-med);
+		&:before {
+			content: "tetradic-r-accent-neutral-med";
+		}
+	}
+	.tetradic-r-accent-neutral-med-dark {
+		background: $tetradic-r-accent-neutral-med-dark;
+		color: dynamic-text-color($tetradic-r-accent-neutral-med-dark);
+		&:before {
+			content: "tetradic-r-accent-neutral-med-dark";
+		}
+	}
+	.tetradic-r-accent-neutral-light {
+		background: $tetradic-r-accent-neutral-light;
+		color: dynamic-text-color($tetradic-r-accent-neutral-light);
+		&:before {
+			content: "tetradic-r-accent-neutral-light";
+		}
+	}
+	.tetradic-r-accent-neutral-lightest {
+		background: $tetradic-r-accent-neutral-lightest;
+		color: dynamic-text-color($tetradic-r-accent-neutral-lightest);
+		&:before {
+			content: "tetradic-r-accent-neutral-lightest";
+		}
+	}
+
+	.tetradic-r-complement {
+		background: $tetradic-r-complement;
+		color: dynamic-text-color($tetradic-r-complement);
+		&:before {
+			content: "tetradic-r-complement";
+		}
+	}
+	.tetradic-r-complement-harmony {
+		background: $tetradic-r-complement-harmony;
+		color: dynamic-text-color($tetradic-r-complement-harmony);
+		&:before {
+			content: "tetradic-r-complement-harmony";
+		}
+	}
+	.tetradic-r-complement-neutral {
+		background: $tetradic-r-complement-neutral;
+		color: dynamic-text-color($tetradic-r-complement-neutral);
+		&:before {
+			content: "tetradic-r-complement-neutral";
+		}
+	}
+	.tetradic-r-complement-neutral-dark {
+		background: $tetradic-r-complement-neutral-dark;
+		color: dynamic-text-color($tetradic-r-complement-neutral-dark);
+		&:before {
+			content: "tetradic-r-complement-neutral-dark";
+		}
+	}
+	.tetradic-r-complement-neutral-med {
+		background: $tetradic-r-complement-neutral-med;
+		color: dynamic-text-color($tetradic-r-complement-neutral-med);
+		&:before {
+			content: "tetradic-r-complement-neutral-med";
+		}
+	}
+	.tetradic-r-complement-neutral-med-dark {
+		background: $tetradic-r-complement-neutral-med-dark;
+		color: dynamic-text-color($tetradic-r-complement-neutral-med-dark);
+		&:before {
+			content: "tetradic-r-complement-neutral-med-dark";
+		}
+	}
+	.tetradic-r-complement-neutral-light {
+		background: $tetradic-r-complement-neutral-light;
+		color: dynamic-text-color($tetradic-r-complement-neutral-light);
+		&:before {
+			content: "tetradic-r-complement-neutral-light";
+		}
+	}
+	.tetradic-r-complement-neutral-lightest {
+		background: $tetradic-r-complement-neutral-lightest;
+		color: dynamic-text-color($tetradic-r-complement-neutral-lightest);
+		&:before {
+			content: "tetradic-r-complement-neutral-lightest";
+		}
+	}
+
+	.tetradic-r-oppos-accent {
+		background: $tetradic-r-oppos-accent;
+		color: dynamic-text-color($tetradic-r-oppos-accent);
+		&:before {
+			content: "tetradic-r-oppos-accent";
+		}
+	}
+	.tetradic-r-oppos-accent-harmony {
+		background: $tetradic-r-oppos-accent-harmony;
+		color: dynamic-text-color($tetradic-r-oppos-accent-harmony);
+		&:before {
+			content: "tetradic-r-oppos-accent-harmony";
+		}
+	}
+	.tetradic-r-oppos-accent-neutral {
+		background: $tetradic-r-oppos-accent-neutral;
+		color: dynamic-text-color($tetradic-r-oppos-accent-neutral);
+		&:before {
+			content: "tetradic-r-oppos-accent-neutral";
+		}
+	}
+	.tetradic-r-oppos-accent-neutral-dark {
+		background: $tetradic-r-oppos-accent-neutral-dark;
+		color: dynamic-text-color($tetradic-r-oppos-accent-neutral-dark);
+		&:before {
+			content: "tetradic-r-oppos-accent-neutral-dark";
+		}
+	}
+	.tetradic-r-oppos-accent-neutral-med {
+		background: $tetradic-r-oppos-accent-neutral-med;
+		color: dynamic-text-color($tetradic-r-oppos-accent-neutral-med);
+		&:before {
+			content: "tetradic-r-oppos-accent-neutral-med";
+		}
+	}
+	.tetradic-r-oppos-accent-neutral-med-dark {
+		background: $tetradic-r-oppos-accent-neutral-med-dark;
+		color: dynamic-text-color($tetradic-r-oppos-accent-neutral-med-dark);
+		&:before {
+			content: "tetradic-r-oppos-accent-neutral-med-dark";
+		}
+	}
+	.tetradic-r-oppos-accent-neutral-light {
+		background: $tetradic-r-oppos-accent-neutral-light;
+		color: dynamic-text-color($tetradic-r-oppos-accent-neutral-light);
+		&:before {
+			content: "tetradic-r-oppos-accent-neutral-light";
+		}
+	}
+	.tetradic-r-oppos-accent-neutral-lightest {
+		background: $tetradic-r-oppos-accent-neutral-lightest;
+		color: dynamic-text-color($tetradic-r-oppos-accent-neutral-lightest);
+		&:before {
+			content: "tetradic-r-oppos-accent-neutral-lightest";
+		}
+	}
+
+	/* Square */
+	.square-accent {
+		background: $square-accent;
+		color: dynamic-text-color($square-accent);
+		&:before {
+			content: "square-accent";
+		}
+	}
+	.square-accent-harmony {
+		background: $square-accent-harmony;
+		color: dynamic-text-color($square-accent-harmony);
+		&:before {
+			content: "square-accent-harmony";
+		}
+	}
+	.square-accent-neutral {
+		background: $square-accent-neutral;
+		color: dynamic-text-color($square-accent-neutral);
+		&:before {
+			content: "square-accent-neutral";
+		}
+	}
+	.square-accent-neutral-dark {
+		background: $square-accent-neutral-dark;
+		color: dynamic-text-color($square-accent-neutral-dark);
+		&:before {
+			content: "square-accent-neutral-dark";
+		}
+	}
+	.square-accent-neutral-med {
+		background: $square-accent-neutral-med;
+		color: dynamic-text-color($square-accent-neutral-med);
+		&:before {
+			content: "square-accent-neutral-med";
+		}
+	}
+	.square-accent-neutral-med-dark {
+		background: $square-accent-neutral-med-dark;
+		color: dynamic-text-color($square-accent-neutral-med-dark);
+		&:before {
+			content: "square-accent-neutral-med-dark";
+		}
+	}
+	.square-accent-neutral-light {
+		background: $square-accent-neutral-light;
+		color: dynamic-text-color($square-accent-neutral-light);
+		&:before {
+			content: "square-accent-neutral-light";
+		}
+	}
+	.square-accent-neutral-lightest {
+		background: $square-accent-neutral-lightest;
+		color: dynamic-text-color($square-accent-neutral-lightest);
+		&:before {
+			content: "square-accent-neutral-lightest";
+		}
+	}
+
+	.square-complement {
+		background: $square-complement;
+		color: dynamic-text-color($square-complement);
+		&:before {
+			content: "square-complement";
+		}
+	}
+	.square-complement-harmony {
+		background: $square-complement-harmony;
+		color: dynamic-text-color($square-complement-harmony);
+		&:before {
+			content: "square-complement-harmony";
+		}
+	}
+	.square-complement-neutral {
+		background: $square-complement-neutral;
+		color: dynamic-text-color($square-complement-neutral);
+		&:before {
+			content: "square-complement-neutral";
+		}
+	}
+	.square-complement-neutral-dark {
+		background: $square-complement-neutral-dark;
+		color: dynamic-text-color($square-complement-neutral-dark);
+		&:before {
+			content: "square-complement-neutral-dark";
+		}
+	}
+	.square-complement-neutral-med {
+		background: $square-complement-neutral-med;
+		color: dynamic-text-color($square-complement-neutral-med);
+		&:before {
+			content: "square-complement-neutral-med";
+		}
+	}
+	.square-complement-neutral-med-dark {
+		background: $square-complement-neutral-med-dark;
+		color: dynamic-text-color($square-complement-neutral-med-dark);
+		&:before {
+			content: "square-complement-neutral-med-dark";
+		}
+	}
+	.square-complement-neutral-light {
+		background: $square-complement-neutral-light;
+		color: dynamic-text-color($square-complement-neutral-light);
+		&:before {
+			content: "square-complement-neutral-light";
+		}
+	}
+	.square-complement-neutral-lightest {
+		background: $square-complement-neutral-lightest;
+		color: dynamic-text-color($square-complement-neutral-lightest);
+		&:before {
+			content: "square-complement-neutral-lightest";
+		}
+	}
+
+	.square-oppos-accent {
+		background: $square-oppos-accent;
+		color: dynamic-text-color($square-oppos-accent);
+		&:before {
+			content: "square-oppos-accent";
+		}
+	}
+	.square-oppos-accent-harmony {
+		background: $square-oppos-accent-harmony;
+		color: dynamic-text-color($square-oppos-accent-harmony);
+		&:before {
+			content: "square-oppos-accent-harmony";
+		}
+	}
+	.square-oppos-accent-neutral {
+		background: $square-oppos-accent-neutral;
+		color: dynamic-text-color($square-oppos-accent-neutral);
+		&:before {
+			content: "square-oppos-accent-neutral";
+		}
+	}
+	.square-oppos-accent-neutral-dark {
+		background: $square-oppos-accent-neutral-dark;
+		color: dynamic-text-color($square-oppos-accent-neutral-dark);
+		&:before {
+			content: "square-oppos-accent-neutral-dark";
+		}
+	}
+	.square-oppos-accent-neutral-med {
+		background: $square-oppos-accent-neutral-med;
+		color: dynamic-text-color($square-oppos-accent-neutral-med);
+		&:before {
+			content: "square-oppos-accent-neutral-med";
+		}
+	}
+	.square-oppos-accent-neutral-med-dark {
+		background: $square-oppos-accent-neutral-med-dark;
+		color: dynamic-text-color($square-oppos-accent-neutral-med-dark);
+		&:before {
+			content: "square-oppos-accent-neutral-med-dark";
+		}
+	}
+	.square-oppos-accent-neutral-light {
+		background: $square-oppos-accent-neutral-light;
+		color: dynamic-text-color($square-oppos-accent-neutral-light);
+		&:before {
+			content: "square-oppos-accent-neutral-light";
+		}
+	}
+	.square-oppos-accent-neutral-lightest {
+		background: $square-oppos-accent-neutral-lightest;
+		color: dynamic-text-color($square-oppos-accent-neutral-lightest);
+		&:before {
+			content: "square-oppos-accent-neutral-lightest";
+		}
+	}
+
+	/* Brand Colors */
+	.brand-color {
+		background: $brand;
+		color: dynamic-text-color($brand);
+		&:before {
+			content: "brand-color";
+		}
+	}
+	.brand-complement {
+		background: $brand-complement;
+		color: dynamic-text-color($brand-complement);
+		&:before {
+			content: "brand-complement";
+		}
+	}
+	.brand-triad-secondary {
+		background: $brand-triad-secondary;
+		color: dynamic-text-color($brand-triad-secondary);
+		&:before {
+			content: "brand-triad-secondary";
+		}
+	}
+	.brand-triad-accent {
+		background: $brand-triad-accent;
+		color: dynamic-text-color($brand-triad-accent);
+		&:before {
+			content: "brand-triad-accent";
+		}
+	}
+	.brand-split-comp-accent {
+		background: $brand-split-comp-accent;
+		color: dynamic-text-color($brand-split-comp-accent);
+		&:before {
+			content: "brand-split-comp-accent";
+		}
+	}
+	.brand-split-comp-secondary {
+		background: $brand-split-comp-secondary;
+		color: dynamic-text-color($brand-split-comp-secondary);
+		&:before {
+			content: "brand-split-comp-secondary";
+		}
+	}
+	.brand-analogous-accent {
+		background: $brand-analogous-accent;
+		color: dynamic-text-color($brand-analogous-accent);
+		&:before {
+			content: "brand-analogous-accent";
+		}
+	}
+	.brand-analogous-secondary {
+		background: $brand-analogous-secondary;
+		color: dynamic-text-color($brand-analogous-secondary);
+		&:before {
+			content: "brand-analogous-secondary";
+		}
+	}
+	.brand-tetradic-l-accent {
+		background: $brand-tetradic-l-accent;
+		color: dynamic-text-color($brand-tetradic-l-accent);
+		&:before {
+			content: "brand-tetradic-l-accent";
+		}
+	}
+	.brand-tetradic-l-complement {
+		background: $brand-tetradic-l-complement;
+		color: dynamic-text-color($brand-tetradic-l-complement);
+		&:before {
+			content: "brand-tetradic-l-complement";
+		}
+	}
+	.brand-tetradic-l-oppos-accent {
+		background: $brand-tetradic-l-oppos-accent;
+		color: dynamic-text-color($brand-tetradic-l-oppos-accent);
+		&:before {
+			content: "brand-tetradic-l-oppos-accent";
+		}
+	}
+	.brand-tetradic-r-accent {
+		background: $brand-tetradic-r-accent;
+		color: dynamic-text-color($brand-tetradic-r-accent);
+		&:before {
+			content: "brand-tetradic-r-accent";
+		}
+	}
+	.brand-tetradic-r-complement {
+		background: $brand-tetradic-r-complement;
+		color: dynamic-text-color($brand-tetradic-r-complement);
+		&:before {
+			content: "brand-tetradic-r-complement";
+		}
+	}
+	.brand-tetradic-r-oppos-accent {
+		background: $brand-tetradic-r-oppos-accent;
+		color: dynamic-text-color($brand-tetradic-r-oppos-accent);
+		&:before {
+			content: "brand-tetradic-r-oppos-accent";
+		}
+	}
+	.brand-square-accent {
+		background: $brand-square-accent;
+		color: dynamic-text-color($brand-square-accent);
+		&:before {
+			content: "brand-square-accent";
+		}
+	}
+	.brand-square-complement {
+		background: $brand-square-complement;
+		color: dynamic-text-color($brand-square-complement);
+		&:before {
+			content: "brand-square-complement";
+		}
+	}
+	.brand-square-oppos-accent {
+		background: $brand-square-oppos-accent;
+		color: dynamic-text-color($brand-square-oppos-accent);
+		&:before {
+			content: "brand-square-oppos-accent";
+		}
+	}
+}

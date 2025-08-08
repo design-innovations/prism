@@ -1,0 +1,2700 @@
+// Core variables and mixins
+@import "bootstrap/functions";
+@import "bootstrap/variables";
+@import "bootstrap/theme_variables";
+@import "bootstrap/mixins";
+@import "bootstrap/icons";
+
+@font-face {
+    font-family: 'garagegothicbold';
+    src: url('../../assets/fonts/garagegothic/garagegothic-bold-webfont.eot');
+    src: url('../../assets/fonts/garagegothic/garagegothic-bold-webfont.eot?#iefix') format('embedded-opentype'),
+         url('../../assets/fonts/garagegothic/garagegothic-bold-webfont.woff') format('woff'),
+         url('../../assets/fonts/garagegothic/garagegothic-bold-webfont.ttf') format('truetype'),
+         url('../../assets/fonts/garagegothic/garagegothic-bold-webfont.svg#garagegothicbold') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+	font-family: 'icomoon-custom';
+	src:url('../../assets/fonts/icomoon.eot?eslb59');
+	src:url('../../assets/fonts/icomoon.eot?#iefixeslb59') format('embedded-opentype'),
+		url('../../assets/fonts/icomoon.woff?eslb59') format('woff'),
+		url('../../assets/fonts/icomoon.ttf?eslb59') format('truetype'),
+		url('../../assets/fonts/icomoon.svg?eslb59#icomoon') format('svg');
+	font-weight: normal;
+	font-style: normal;
+}
+
+.shadowfilter { 
+	-webkit-filter: drop-shadow(0px 0px 20px #dbd468);
+	filter: url("data:image/svg+xml;utf8,<svg height='0' xmlns='http://www.w3.org/2000/svg'><filter id='glow'><feGaussianBlur in='SourceAlpha' stdDeviation='10'/><feOffset dx='0' dy='0' result='offsetblur'/><feFlood flood-color='rgba(219,212,104,1)'/><feComposite in2='offsetblur' operator='in'/><feMerge><feMergeNode/><feMergeNode in='SourceGraphic'/></feMerge></filter></svg>#glow");
+	-ms-filter: "progid:DXImageTransform.Microsoft.Dropshadow(OffX=0, OffY=0, Color='#dbd468')";
+	filter: "progid:DXImageTransform.Microsoft.Dropshadow(OffX=0, OffY=0, Color='#dbd468')";
+}
+// Images
+.ribeye {
+	background: url(../images/ribeye-no-tongs.png) no-repeat 0 0;
+	//width: 487px;
+	//height: 357px;
+	width: 343px;
+	height: 152px;
+	@include respondto(tablet-portrait) {
+		height: 197px;
+	}
+	@include respondto(large-tablet-portrait-and-bigger) {
+		height: 264px;
+	}
+	@include respondto(tablet-landscape-and-bigger) {
+		background: url(../images/ribeye.png) no-repeat 0 0;
+	}
+}
+.asparagus {
+	background: url(../images/asparagus.png) no-repeat 0 0;
+	width: 387px;
+	height: 125px;
+	@include respondto(small-phone) {
+		height: 99px;
+	}
+	@include respondto(tablet-portrait) {
+		height: 180px;
+	}
+	@include respondto(large-tablet-portrait-and-bigger) {
+		height: 239px;
+	}
+}
+.chicken {
+	background: url(../images/chicken.png) no-repeat 0 0;
+	width: 360px;
+	height: 100px;
+	@include respondto(tablet-portrait) {
+		height: 135px;
+	}
+	@include respondto(large-tablet-portrait-and-bigger) {
+		height: 172px;
+	}
+	
+}
+.ribs {
+	background: url(../images/ribs.png) no-repeat 0 0;
+	width: 430px;
+	height: 130px;
+	@include respondto(phone) {
+		height: 150px;
+	}
+	@include respondto(tablet-portrait) {
+		height: 190px;
+	}
+	@include respondto(large-tablet-portrait-and-bigger) {
+		height: 278px;
+	}
+}
+.filet {
+	background: url(../images/filet.png) no-repeat 0 0;
+	width: 241px;
+	height: 161px;
+	@include respondto(tablet-portrait) {
+		height: 161px;
+	}
+}
+.t-bone {
+	background: url(../images/t-bone.png) no-repeat 0 0;
+	width: 385px;
+	height: 110px;
+	@include respondto(phone) {
+		height: 120px;
+	}
+	@include respondto(tablet-portrait) {
+		height: 154px;
+	}
+	@include respondto(large-tablet-portrait-and-bigger) {
+		height: 202px;
+	}
+}
+.bullhead-faded {
+	background-image: url(../images/bullhead-faded.png);
+	width: 732px;
+	height: 507px;
+}
+.text-shadow {
+	text-shadow: 2px 2px 4px $black;
+}
+.divider {
+	background: url(../images/divider.jpg) repeat-x top center;
+	height: 15px;
+}
+.img-left {
+	float: left;
+	margin: $margin-base-vertical $margin-xlarge-horizontal $margin-base-vertical 0;
+	@include respondto(up-to-tablet-portrait) {
+		float: none;
+		margin-left: 0;
+	}
+}
+.img-right {
+	float: right;
+	margin: $margin-base-vertical 0 $margin-large-vertical $margin-xlarge-horizontal;
+	@include respondto(up-to-tablet-portrait) {
+		float: none;
+		margin-left: 0;
+	}
+}
+.img-md-collapse {
+	@include respondto(up-to-tablet-landscape) {
+		float: none;
+		margin-left: 0;
+	}
+}
+.img-xmd-collapse {
+	@include respondto(up-to-desktop) {
+		float: none;
+		margin-left: 0;
+	}
+}
+.large-feature-title {
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	font-family: $headings-font-family;
+	font-size: 400%;
+	text-rendering :optimizelegibility;
+	@include respondto(small-phone) {
+		font-size: 280%;
+	}
+}
+.large-feature-subtitle {
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	font-family: $headings-font-family;
+	font-size: 160%;
+	text-rendering :optimizelegibility;
+	@include respondto(small-phone) {
+		font-size: 111%;
+	}
+	@include respondto(tablet-landscape-and-bigger) {
+		font-size: 110%;
+	}
+}
+.feature-title {
+	text-transform: uppercase;
+	font-family: $headings-font-family;
+	@extend .text-shadow;
+	text-rendering :optimizelegibility;
+}
+.secondary-title {
+	font-family: $secondary-font-family;
+	font-weight: 600;
+	text-rendering :optimizelegibility;
+}
+.gradient-border {
+	/* IE9 SVG, needs conditional override of 'filter' to 'none' */
+	background: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMCAwIDEgMSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkLXVjZ2ctZ2VuZXJhdGVkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPgogICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjY3JSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0idXJsKCNncmFkLXVjZ2ctZ2VuZXJhdGVkKSIgLz4KPC9zdmc+);
+	background: -moz-linear-gradient(left,  rgba(255,255,255,1) 0%, rgba(255,255,255,1) 67%, rgba(255,255,255,0) 100%); /* FF3.6+ */
+	background: -webkit-gradient(linear, left top, right top, color-stop(0%,rgba(255,255,255,1)), color-stop(67%,rgba(255,255,255,1)), color-stop(100%,rgba(255,255,255,0))); /* Chrome,Safari4+ */
+	background: -webkit-linear-gradient(left,  rgba(255,255,255,1) 0%,rgba(255,255,255,1) 67%,rgba(255,255,255,0) 100%); /* Chrome10+,Safari5.1+ */
+	background: -o-linear-gradient(left,  rgba(255,255,255,1) 0%,rgba(255,255,255,1) 67%,rgba(255,255,255,0) 100%); /* Opera 11.10+ */
+	background: -ms-linear-gradient(left,  rgba(255,255,255,1) 0%,rgba(255,255,255,1) 67%,rgba(255,255,255,0) 100%); /* IE10+ */
+	background: linear-gradient(to right,  rgba(255,255,255,1) 0%,rgba(255,255,255,1) 67%,rgba(255,255,255,0) 100%); /* W3C */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#00ffffff',GradientType=1 ); /* IE6-8 */
+	
+	width: 100%;
+	height: 5px;
+	display: block;
+	content: "";
+}
+.arrow-left {
+	width: 0;
+	height: 0;
+	border-style: solid;
+	border-width: 2px 0 2px 3px;
+	border-color: transparent transparent transparent $white;
+	border-width: 2px 0 2px 3px;
+    left: 5px;
+    position: relative;
+    top: -4px;
+}
+
+/* @group Global styles */
+
+body {
+	background: url("../images/footer-wood.jpg") repeat top center;
+}
+/*.no-backgroundsize {
+	.container {
+		width: 960px;
+	}
+} */
+.video-thumb-wrapper {
+	display: none;
+}
+@include respondto(desktop-and-bigger) {
+.video-thumb-wrapper {
+	display: block;
+	width: 250px;
+	height: 175px; 
+	background: url('../images/play.png') center center no-repeat;
+	position: absolute;
+	right: 0;
+	top: -233px;
+	width: 250px;
+}
+.video-thumb {
+	filter: alpha(opacity = 60);
+	opacity: .6;
+}
+}
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    padding-top: 30px; height: 0; overflow: hidden;
+    margin-bottom: 1em;
+}
+ 
+.video-container iframe,
+.video-container object,
+.video-container embed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.narrow {
+	width: 80%;
+	margin: 0 auto;
+	@include respondto(up-to-tablet-landscape) {
+		width: 100%;
+	}
+	@include respondto(tablet-landscape) {
+		width: 90%;
+	}
+}
+.clear-both {
+	clear: both;
+}
+
+.col-sm-5col {
+	@include make-sm-column(2.4);
+}
+@include respondto(large-tablet-portrait-and-bigger) {
+	@include calc-grid-column(6, 'sm-tablet', 'width');
+}
+#main-content .columns-2 {
+	counter-reset: item;
+	padding-left: 0;
+	& li {
+		display: block;
+		&:before {
+			content: counter(item) ".) ";
+			counter-increment: item;
+			color: $brand-red;
+		}
+	}
+	.csscolumns & {
+		@include content-columns(2, $grid-gutter-width);
+	}
+}
+input:-webkit-autofill {
+	background: $black!important;
+}
+
+/* columns of same height styles */
+.container-xs-height {
+    display:table;
+    padding-left:0px;
+    padding-right:0px;
+}
+.row-xs-height {
+    display:table-row;
+}
+.col-xs-height {
+    display:table-cell;
+    float:none;
+}
+.col-item {
+    display: table;
+    height: 100%;
+    width: 100%;
+}
+.col-content {
+    display: table-cell;
+    text-align: center;
+    vertical-align: middle;
+    img {
+    	display: inline!important;
+    	margin: 0!important;
+    }
+}
+@include respondto(tablet-portrait) {
+    .container-sm-height {
+        display:table;
+        padding-left:0px;
+        padding-right:0px;
+    }
+    .row-sm-height {
+        display:table-row;
+    }
+    .col-sm-height {
+        display:table-cell;
+        float:none;
+    }
+}
+@include respondto(desktop) {
+    .container-md-height {
+        display:table;
+        padding-left:0px;
+        padding-right:0px;
+    }
+    .row-md-height {
+        display:table-row;
+    }
+    .col-md-height {
+        display:table-cell;
+        float:none;
+    }
+}
+@include respondto(large-desktop) {
+    .container-lg-height {
+        display:table;
+        padding-left:0px;
+        padding-right:0px;
+    }
+    .row-lg-height {
+        display:table-row;
+    }
+    .col-lg-height {
+        display:table-cell;
+        float:none;
+    }
+}
+/* vertical alignment styles */
+.col-top {
+    vertical-align:top;
+}
+.col-middle {
+    vertical-align:middle;
+}
+.col-bottom {
+    vertical-align:bottom;
+}
+
+/* @end */
+
+/* @group Typography, Buttons, etc. */
+
+#main-content h1.alt-title {
+	text-transform: none;
+	margin-top: $margin-xlarge-vertical;
+	margin-bottom: $margin-large-vertical;
+	font-size: 1.9em;
+	line-height: 1;
+}
+.btn-primary {
+	text-transform: uppercase;
+}
+.title-top {
+	display: block;
+	font-size: .8em;
+	line-height: 0.6;
+	margin-top: $margin-xlarge-vertical;
+}
+ul {
+	&.list-inline {
+		li {
+			&:before {
+				content: ""!important;
+			}
+		}
+	}
+	&.list-unstyled {
+		li {
+			&:before {
+				content:''!important;
+			}
+		}
+	}
+}
+b {
+	color: $brand-red;
+}
+p {
+	widows: 3;
+}
+.clear {
+	clear: both;
+	display: block;
+}
+
+/* @end */
+
+/* @group Homepage Navigation */
+
+.homepage {
+	#main-content {
+		color: $white;
+	}
+}
+#homepage-nav {
+	text-align: center;
+	display: inline-block;
+	width: 100%;
+	margin-bottom: 45px;
+	@include respondto(small-phone) {
+		margin-bottom: 0;
+	}
+	@include respondto(tablet-landscape) {
+		margin-bottom: 176px;
+	}
+	@include respondto(desktop) {
+		margin-bottom: 255px;
+	}
+	h3 {
+		@extend .feature-title;
+	}
+	ul {
+		width: 80%;
+		margin: 0 auto;
+		padding-top: 3.5em;
+		@include respondto(small-phone) {
+			padding-top: 1.5em;
+		}
+		@include respondto(305) {
+			padding-top: 0;
+			margin-top: -30px;
+		}
+		@include respondto(tablet-landscape) {
+			padding-top: 4.5em;
+		}
+		@include respondto(up-to-large-desktop) {
+			width: 100%;
+		}
+		@include respondto(large-desktop) {
+			width: 85%;
+			min-height: 590px;
+		}
+		li {
+			position: relative;
+			z-index: 1;
+			@include transition(all 0.5s ease);
+			@include respondto(up-to-tablet-landscape) {
+				padding: 0;
+			}
+			@include respondto(tablet-landscape) {
+				width: 33.3333%;
+			}
+			.menu-subtitle {
+				position: absolute;
+				font-size: 80%;
+				left: 50%;
+				margin-left: -5em;
+				top: 45px;
+				
+				@include respondto(tablet-portrait) {
+					top: 78px;
+					font-size: 85%;
+				}
+				@include respondto(phone) {
+					font-size: 70%;
+				}
+				@include respondto(large-tablet-portrait) {
+					top: 95px;
+				}
+				@include respondto(tablet-landscape) {
+					font-size: 90%;
+				}
+				@include respondto(desktop) {
+					top: 85px;
+					font-size: 95%;
+					margin-left: -2em;
+				}
+				@include respondto(large-desktop) {
+					font-size: 95%;
+				    margin-left: -5em;
+				    top: 60px;
+				}
+			}
+			a.img-holder {
+				display: block;
+				position: relative;
+				top: 0;
+				left: 0;
+				@include transition(all 0.5s ease);
+				-webkit-background-size: 100% auto!important;
+				-moz-background-size: 100% auto!important;
+				-o-background-size: 100% auto!important;
+				background-size: 100% auto!important;
+				max-width: 100%;
+				@include respondto(tablet-landscape-and-bigger) {
+					position: absolute;
+					max-width: none;
+					-webkit-background-size: auto!important;
+					-moz-background-size: auto!important;
+					-o-background-size: auto!important;
+					background-size: auto!important;
+				}
+				@include respondto(tablet-landscape) {
+					-webkit-background-size: 80% auto!important;
+					-moz-background-size: 80% auto!important;
+					-o-background-size: 80% auto!important;
+					background-size: 80% auto!important;
+				}
+			}
+			h3 {
+				@include transition(all 0.5s ease);
+			}
+			&#will-it-grill {
+				margin-top: 19px;
+				@include respondto(small-phone) {
+					margin-top: 38px;
+				}
+				@include respondto(desktop-and-bigger) {
+					margin-top: 0;
+				}
+				h3 {
+					@include respondto(up-to-large-tablet-portrait) {
+						top: -10px;
+					}
+					@include respondto(tablet-portrait) {
+						top: 6px;
+					}
+					@include respondto(large-tablet-portrait) {
+						top: 23px;
+					}
+					@include respondto(tablet-landscape) {
+						top: -30px;
+					}
+				}
+				.img-holder {
+					@extend .chicken;
+					top: 0px;
+					margin-top: -68px;
+					@include respondto(desktop-and-bigger) {
+						top: -10px;
+						margin-top: 0;
+					}
+					@include respondto(tablet-landscape) {
+						left: -30px;
+						margin-top: -39px;
+						top: 0;
+					}
+				}
+			}
+			&#grill-hotline {
+				margin-top: 10px;
+				margin-bottom: 15px;
+				@include respondto(small-phone) {
+					margin-top: 26px;
+				}
+				@include respondto(tablet-landscape) {
+					top: 6px;
+					margin-bottom: -12px;
+				}
+				@include respondto(desktop) {
+					margin-top: 0;
+					margin-bottom: 0;
+				}
+				@include respondto(large-desktop) {
+					margin-top: 20px;
+					margin-bottom: 0;
+				}
+				h3 {
+					@include respondto(tablet-portrait) {
+						top: 23px;
+					}
+					@include respondto(large-tablet-portrait) {
+						top: 39px;
+					}
+					@include respondto(tablet-landscape) {
+						top: -12px;
+					}
+					@include respondto(desktop) {
+						left: 32px;
+						top: 23px;
+					}
+				}
+				.img-holder {
+					@extend .asparagus;
+					left: -25px;
+					top: 0px;
+					margin-top: -84px;
+					@include respondto(small-phone) {
+						margin-top: -66px;
+					}
+					@include respondto(large-tablet-portrait-and-bigger) {
+						margin-top: 0px;
+						top: -65px;
+					}
+					@include respondto(large-tablet-portrait) {
+						margin-top: -30px;
+						margin-bottom: -75px;
+					}
+					@include respondto(desktop) {
+						margin-top: 0px;
+						left: -17px;
+						top: -44px;
+					}
+				}
+			}
+			&#recipes {
+				//margin-top: 6.8em;
+				//margin-bottom: 3.5em;
+				margin-top: 27px;
+				margin-bottom: 0em;
+				clear: left;
+				@include respondto(small-phone) {
+					margin-top: -9px;
+				}
+				@include respondto(phone) {
+					margin-top: 3px;
+					margin-bottom: 0px;
+				}
+				@include respondto(tablet-portrait) {
+					margin-top: -50px;
+				}
+				@include respondto(tablet-landscape) {
+					clear: none;
+					top: -48px;
+				}
+				@include respondto(desktop-and-bigger) {
+					margin-top: -3.8em;
+					margin-bottom: 11.5em;
+					h3 {
+						top: 0px;
+					}
+				}
+				h3 {
+					top: -25px;
+					@include respondto(small-phone) {
+						top: -48px;
+					}
+					@include respondto(tablet-portrait) {
+						top: -10px;
+					}
+					@include respondto(large-tablet-portrait) {
+						top: 26px;
+						margin-left: auto;
+						margin-right: auto;
+					}
+					@include respondto(desktop) {
+						top: 0;
+					}
+					@include respondto(large-desktop) {
+						top: 0;
+					}
+				}
+				.img-holder {
+					@extend .ribeye;
+					margin-top: -127px;
+					left: 0px;
+					@include respondto(desktop-and-bigger) {
+						left: 20px;
+					}
+				}
+				@include respondto(desktop-and-bigger) {
+					clear: none;
+				}
+			}
+			&#sweepstakes {
+				margin-top: -40px;
+				@include respondto(small-phone) {
+					margin-top: -9px;
+				}
+				@include respondto(240) {
+					margin-bottom: -36px;
+				}
+				@include respondto(phone) {
+					margin-top: 4px;
+				}
+				@include respondto(tablet-portrait) {
+					margin-top: -63px;
+				}
+				@include respondto(tablet-landscape) {
+					margin-top: 67px;
+					clear: left;
+				}
+				@include respondto(desktop-and-bigger) {
+					margin-top: 2em;
+				}
+				h3 {
+					@include respondto(small-phone) {
+						top: -20px;
+					}
+					@include respondto(tablet-portrait) {
+						top: 9px;
+					}
+					@include respondto(large-tablet-portrait) {
+						top: 49px;
+					}
+					@include respondto(tablet-landscape) {
+						top: -28px;
+					}
+				}
+				.img-holder {
+					@extend .ribs;
+					left: 0px;
+					margin-top: -95px;
+					@include respondto(tablet-landscape) {
+						left: -21px;
+						margin-top: -67px;
+					}
+					@include respondto(desktop) {
+						margin-top: 0px;
+						top: -67px;
+						left: -33px;
+					}
+					@include respondto(large-desktop) {
+						margin-top: 0;
+						top: -52px;
+						left: -55px;
+					}
+				}
+			}
+			&#skill-on-grill {
+				margin-top: 2.8em;
+				clear: left;
+				@include respondto(phone) {
+					margin-top: 10px;
+				}
+				@include respondto(small-phone) {
+					margin-top: -40px;
+				}
+				@include respondto(tablet-landscape) {
+					clear: none;
+					margin-top: 122px;
+					left: 20px;
+				}
+				h3 {
+					@include respondto(large-tablet-portrait) {
+						margin-left: auto;
+						margin-right: auto;
+					}
+					@include respondto(tablet-landscape) {
+						top: 9px;
+					}
+				}
+				.img-holder {
+					@extend .filet;
+					left: 0px;
+					margin-top: -80px;
+					@include respondto(tablet-portrait) {
+						left: 12px;
+					    margin-top: -97px;
+					}
+					@include respondto(large-tablet-portrait) {
+						margin-left: auto;
+						margin-right: auto;
+						left: 0;
+					}
+					@include respondto(tablet-landscape) {
+						-webkit-background-size: 91% auto !important;
+						-moz-background-size: 91% auto !important;
+						-o-background-size: 91% auto !important;
+						background-size: 91% auto !important;
+					    left: 7px;
+					    margin-top: -11px;
+					}
+					@include respondto(desktop) {
+						margin-top: -15px;
+						left: 37px;
+					}
+					@include respondto(large-desktop) {
+						margin-top: -15px;
+						left: 44px;
+					}
+				}
+				@include respondto(desktop-and-bigger) {
+					clear: none;
+					margin-top: 7.8em;
+					left: 44px;
+				}
+			}
+			&#tools-of-the-trade {
+				margin-top: 1em;
+				@include respondto(small-phone) {
+					margin-top: -33px;
+				}
+				@include respondto(large-tablet-portrait) {
+					margin-top: 0;
+				}
+				@include respondto(tablet-landscape) {
+					margin-top: 65px;
+				}
+				h3 {
+					top: 0px;
+					@include respondto(small-phone) {
+						top: -20px;
+					}
+					@include respondto(tablet-landscape) {
+						top: -39px;
+						left: -31px;
+					}
+				}
+				.img-holder {
+					@extend .t-bone;
+					left: -10px;
+					top: -82px;
+					@include respondto(tablet-portrait) {
+						top: -97px;
+						left: 0;
+					}
+					@include respondto(tablet-landscape) {
+						left: -58px;
+						top: -73px;
+					}
+					@include respondto(desktop-and-bigger) {
+						left: -20px;
+						top: -45px;
+					}
+				}
+			}
+			a {
+				color: $white;
+				position: relative;
+				z-index: 9;
+				text-decoration: none;
+				z-index: 99;
+			}
+			p {
+				position: relative;
+				z-index: 9;
+				a {
+					font-family: $secondary-font-family;
+					font-weight: 700;
+					font-size: 1.7em;
+					display: block;
+					position: relative;
+					z-index: 10;
+					color: $white;
+					@extend .text-shadow;
+				}
+			}
+			.img-holder {
+				z-index: 1;
+			}
+			h3 {
+				position: relative;
+				z-index: 999;
+				@include respondto(up-to-large-tablet-portrait) {
+					font-size: 2.2em;
+				}
+				@include respondto(tablet-portrait) {
+					font-size: 2.9em;
+				}
+			}
+			&:hover, &:focus, &:active {
+				h3 {
+					a {
+						color: $brand-yellow;
+					}
+				}
+				.img-holder {
+					@extend .shadowfilter;
+				}
+			}
+		}
+	}
+}
+
+/* @end */
+
+/* @group Header */
+
+#header-wrap {
+	background: url("../images/top_wood.jpg") repeat top center;
+}
+#logo {
+	margin: $margin-base-vertical $margin-base-vertical 0 0;
+	@include transition(all 0.5s ease);
+	img {
+		height: auto;
+		width: auto;
+		max-width: 100%;
+	    @include respondto(up-to-tablet-landscape) {
+	    	max-height: 7em;
+	    }
+	}
+}
+
+#main-header {
+	position: relative;
+	z-index: 10;
+}
+
+// Change default widths of header when small
+@include respondto(up-to-tablet-landscape) {
+	.logo-container {
+		width: 212px;
+	}
+	.main-menu {
+		width: 100%;
+		margin-left: -212px;
+		padding-left: 212px;
+		white-space: nowrap;
+	}
+}
+@include respondto(450) {
+	.logo-container {
+		width: 100%;
+		text-align: center;
+	}
+}
+/*@include respondto(570) {
+	.logo-container, .main-menu {
+		width: 100%;
+	}
+}*/
+.main-menu {
+	@include respondto(450) {
+		width: 100%;
+		margin-left: 0px;
+		padding-left: 0px;
+		padding-right: 0;
+	}
+	.find-restaurant {
+	    //margin-top: $margin-base-vertical * 1.5;
+	    @include respondto(phone) {
+	    	a {
+	    		background: none;
+	    		border: none;
+	    		font-size: 1em;
+	    	}
+	    }
+	    @include respondto(tablet-portrait-and-bigger) {
+		    font-family: $secondary-font-family;
+		    position: absolute;
+		    top: 0;
+		    right: 0;
+		    a {
+		    	padding: 0.32em 1em 0.3em;
+		    	font-size: .3em;
+		    	letter-spacing: 0;
+		    	color: $white!important;
+		    	@include respondto(up-to-large-tablet-portrait) {
+		    		font-size: .5em;
+		    	}
+		    	@include respondto(large-tablet-portrait) {
+		    		font-size: .4em;
+		    	}
+		    	@include respondto(tablet-landscape) {
+		    		font-size: .4em;
+		    	}
+		    	&:after {
+		    		@extend .arrow-left;
+		    		content: "";
+		    		font-size: 1px;
+		    	}
+		    }
+		}
+	}
+	ul.desktop-menu {
+		font-family: $headings-font-family;
+		font-size: 2.7em;
+		margin-top: 0em;
+		margin-bottom: 0;
+		position: absolute;
+		top: -999em;
+		left: -999em;
+		@include respondto(small-phone) {
+			font-size: 147%;
+		}
+		@include respondto(tablet-landscape-and-bigger) {
+			position: static;
+			top: 0;
+			left: 0;
+		}
+		@include respondto(up-to-large-tablet-portrait) {
+			margin-top: 50px;
+			font-size: 1.7em;
+			line-height: 1.1;
+		}
+		@include respondto(large-tablet-portrait) {
+			margin-top: 47px;
+			font-size: 2.1em;
+			line-height: 1.1;
+		}
+		@include respondto(tablet-landscape) {
+			margin-top: 92px;
+			font-size: 2.3em;
+		}
+		@include respondto(desktop-and-bigger) {
+			margin-top: 3.7em;
+		}
+		li {
+			padding: 0 $padding-small-horizontal;
+			@include respondto(tablet-landscape) {
+				padding: 0 4px;
+			}
+			&.find-restaurant {	
+				a {
+					b {
+						&:after {
+							@include use-font-sprite;
+							@include fonticon('carat-right');
+							color: $white;
+							display: inline-block;
+							font-size: 13px;
+							width: auto;
+							position: relative;
+							top: 0.17em;
+						}
+					}
+				}
+			}
+			&.last {
+				padding-right: 0;
+			}
+			a {
+				color: $black;
+				letter-spacing: 1px;
+				white-space: nowrap;
+				&:hover, &:focus, &:active {
+					color: $brand-primary;
+					text-decoration: none;
+				}
+			}
+		}
+	}
+	ul.mobile-menu {
+		margin-bottom: 0;
+		@include respondto(tablet-landscape-and-bigger) {
+			position: absolute;
+			top: -999em;
+			left: -999em;
+		}
+		> li {
+			display: inline-block;
+			text-align: center;
+			padding-left: 7px;
+			padding-right: 7px;
+			@include respondto(450) {
+				width: 25%;
+				margin-left: -7px;
+			}
+			> a {
+				text-align: center;
+				display: block;
+				text-decoration: none;
+				color: $brand-dk-red;
+				padding: 10px 0 5px;
+				font-weight: 600;
+				@include respondto(570) {
+					font-size: 0.8em;
+					padding: 24px 0 18px;
+				}
+				b {
+					&:before {
+						@include use-font-sprite;
+						height: auto;
+						width: 100%;
+						font-size: 6.15em;
+						font-weight: 400;
+						margin-bottom: .15em;
+						color: $brand-dk-red;
+						@include respondto(570) {
+							font-size: 4em;
+						}
+					}
+				}
+				&:hover, &:focus, &:active {
+					b:before {
+						color: $black;
+					}
+				}
+			}
+			.dropdown-menu {
+				background-color: rgb(0,0,0);
+				background-color: rgba(0,0,0,0.7);
+				border: 1px solid $white;
+				right: 0;
+				left: auto;
+				white-space: normal;
+				@include respondto(small-phone) {
+					max-width: 200%;
+					font-size: .75em;	
+				}
+				> li {
+					> a {
+						color: $white;
+						padding: .2em 1em;
+						text-transform: uppercase;
+						font-size: 1.5em;
+						font-weight: 500;
+						font-family: $secondary-font-family;
+						&:hover, &:focus, &:active {
+							background: none;
+							color: $brand-orange;
+						}
+					}
+				}
+			}
+			&.mobile-find-restaurant {	
+				border-right: 2px solid rgba(111,86,39,.45);
+				a {
+					b {
+						&:before {
+							@include fonticon('icon-marker');
+						}
+					}
+				}
+			}
+			&.mobile-menu-menus {
+				border-right: 2px solid rgba(111,86,39,.45);
+				a {
+					b {
+						&:before {
+							@include fonticon('icon-book');
+						}
+					}
+				}
+			}
+			&.mobile-menu-order-to-go {
+				border-right: 2px solid rgba(111,86,39,.45);
+				a {
+					b {
+						&:before {
+							@include fonticon('icon-bag');
+						}
+					}
+				}
+			}
+			&.dropdown {
+				a {
+					b {
+						&:before {
+							@include fonticon('icon-more');
+						}
+					}
+				}
+			}
+			&.last {
+				padding-right: 0;
+				@include respondto(450) {
+					padding-right: 7px;
+				}
+			}
+		}
+	}
+}
+
+#more-grill {
+	position: absolute;
+	bottom: -50px;
+	right: $margin-large-horizontal;
+	#more-grill-button {
+		background: $brand-orange;
+		color: $white;
+		padding: .1em .3em;
+		text-transform: uppercase;
+		font-size: 1.2em;
+		font-family: $secondary-font-family;
+		b:before {
+			color: $white;
+			margin-left: .15em;
+		}
+	}
+	.dropdown-menu {
+		background-color: rgb(0,0,0);
+		background-color: rgba(0,0,0,0.7);
+		border: 1px solid $white;
+		right: 0;
+		left: auto;
+		@include respondto(small-phone) {
+			max-width: 200%;
+			font-size: .75em;	
+		}
+		> li {
+			> a {
+				color: $white;
+				padding: .2em 1em;
+				text-transform: uppercase;
+				font-size: 1.5em;
+				font-family: $secondary-font-family;
+				&:hover, &:focus, &:active {
+					background: none;
+					color: $brand-orange;
+				}
+			}
+		}
+	}
+}
+
+/* @end */
+
+/* @group Main content area */
+
+#feature-title{
+	//font-size: 153%;
+	font-size: 121%;
+	margin: 2.7em 0 0.9em;
+	color:  $white;
+	line-height: 1;
+	position: relative;
+	@include transition(all 0.5s ease);
+	@include respondto(phone) {
+		margin-top: 4.25em;
+		font-size: 90%;
+	}
+	@include respondto(small-phone) {
+		font-size: 130%;
+	}
+	@include respondto(phone) {
+		font-size: 115%;
+	}
+	@include respondto(super-small-phone) {
+		font-size: 102%;
+	}
+	@include respondto(tablet-portrait) {
+		font-size: 150%;
+	}
+	@include respondto(large-tablet-portrait) {
+		margin-top: 2.4em;
+	}
+	@include respondto(tablet-landscape) {
+		font-size: 170%;
+		margin-top: 2.1em;
+	}
+	@include respondto(desktop) {
+		font-size: 215%;
+	}
+	@include respondto(large-desktop) {
+		font-size: 225%;
+	}
+	.homepage & {
+		@include respondto(tablet-portrait) {
+			width: 90%;
+		}
+		@include respondto(tablet-landscape) {
+			width: 85%;
+		}
+		@include respondto(desktop) {
+			width: 85%;
+		}
+		@include respondto(large-desktop) {
+			width: 60%;
+		}
+		margin: -25px auto $margin-large-vertical * 2.5;
+	}
+	sup {
+	    font-size: 0.4em;
+	    position: relative;
+	    top: -1.05em;
+	}
+	#title {
+		display: block;
+		font-weight: 500;
+		@extend .large-feature-title;
+		margin-bottom: 0.14em;
+		line-height: 1;
+		strong {
+			font-weight: 500;
+		}
+		&:after {
+			@extend .gradient-border;
+			margin-top: -0.09em;
+			position: relative;
+		}
+	}
+	#subtitle, #subtitle2 {
+		@extend .large-feature-subtitle;
+		position: relative;
+		margin-bottom: 5px;
+		strong {
+			font-weight: 500;
+		}
+		span {
+			display: block;
+		}
+		@include respondto(small-phone) {
+			font-size: 147%;
+		}
+		@include respondto(tablet-portrait) {
+			font-size: 138%;
+		}
+		@include respondto(large-tablet-portrait) {
+			font-size: 135%;
+		}
+		@include respondto(tablet-landscape) {
+			font-size: 101%;
+			.homepage & {
+				font-size: 135%;
+			}
+		}
+		@include respondto(desktop) {
+			.homepage & {
+				font-size: 135%;
+			}
+		}
+	}
+	#subtitle2 {
+		text-transform: none;
+		font-size: 133%;
+		@include respondto(tablet-landscape) {
+			.homepage & {
+				font-size: 120%;
+			}
+		}
+		@include respondto(desktop-and-bigger) {
+			.homepage & {
+				font-size: 100%;
+			}
+		}
+	}
+}
+#content-navigation {
+	ul {
+		margin-left: -$padding-base-horizontal/3;
+		margin-right: -$padding-base-horizontal/3;
+		li {
+			padding: $padding-base-horizontal $padding-base-horizontal/3 $padding-base-horizontal/2;
+			@include respondto(270) {
+				width: 100%;
+			}
+			@include respondto(tablet-landscape) {
+				padding-left: 3px;
+				padding-right: 3px;
+			}
+			a {
+				font-family: $secondary-font-family;
+				background: $brand-orange;
+				color: $black;
+				display: table;
+				width: 100%;
+				text-align: center;
+				text-transform: uppercase;
+				font-weight: 600;
+				font-size: 1.5em;
+				padding: 0 0.2em;
+				position: relative;
+				z-index: 9;
+				@include box-shadow(2px 2px 7px 0px rgba(50, 50, 50, 0.8));
+				@include respondto(up-to-large-tablet-portrait) {
+					@extend .col-sm-4;
+				}
+				@include respondto(up-to-desktop) {
+					font-size: 1.2em;
+				}
+				@include respondto(270) {
+					font-size: 1em;
+				}
+				span {
+					display: table-cell;
+					vertical-align: middle;
+				}
+				
+			}
+			a:hover, a:focus, a:active, &.active a {
+				color: $white;
+				text-decoration: none;
+				&:before {
+					bottom: -23px;
+					left: 50%;
+					border: solid transparent;
+					content: " ";
+					height: 0;
+					width: 0;
+					position: absolute;
+					z-index: 1;
+					pointer-events: none;
+					border-top-color: $brand-orange;
+					border-width: 12px;
+					margin-left: -12px;
+				}
+			}
+		}
+	}
+}
+#main-content {
+	background: $black url("../images/dark-metal-pattern.jpg") repeat-y top center;
+	position: relative;
+	#grill-background {
+		background-image: url("../images/grill-background.jpg");
+	    background-position: center bottom;
+	    background-repeat: no-repeat;
+	    bottom: 0;
+	    float: left;
+	    height: 400%;
+	    position: absolute;
+	    width: 100%;
+	    bottom: -348px;
+	}
+	#main-content-section {
+		position: relative;
+		z-index: 2;
+		overflow: hidden;
+		.homepage & {
+			background-image: url("../images/grill-background.jpg");
+			background-repeat: no-repeat;
+			background-position: top center;
+			min-height: inherit;
+			@include respondto(phone) {
+				background-position: 50% -42px;
+				@include background-size(1066px 1066px);
+			}
+			@include respondto(small-phone) {
+				@include background-size(890px 890px);
+			}
+			@include respondto(tablet-portrait) {
+				background-position: 50% -98px;
+				@include background-size(1380px 1380px);
+			}
+			@include respondto(large-tablet-portrait) {
+				background-position: 50% -184px;
+				@include background-size(1700px 1700px);
+			}
+			@include respondto(tablet-landscape) {
+				background-position: 50% 0px;
+				@include background-size(auto 1097px);
+			}
+		}
+	}
+	#content-background {
+		font-size: 140%;
+		min-height: 35em;
+		background: $brand-xlt-gray url("../images/stone-content-background.jpg") repeat top center;
+		//margin-bottom: $margin-xlarge-vertical;
+		margin-bottom: 70px;
+		padding: $padding-xlarge-vertical $padding-base-horizontal * 1.5;
+		@include respondto(large-tablet-portrait-and-bigger) {
+			padding: $padding-xlarge-vertical $padding-xlarge-horizontal * 1.5;
+		}
+	}
+	#content-start {
+		font-weight: bold;
+		font-size: 125%;
+		font-family: $secondary-font-family;
+		@include respondto(up-to-large-tablet-portrait) {
+			font-size: 100%;
+		}
+		h2, h3 {
+			font-family: $secondary-font-family;
+			font-size: 1.075em;
+			color: $brand-red;
+			text-transform: uppercase;
+			font-weight: 600;
+			&.clear {
+				clear: right;
+			}
+		}
+		ul {
+			li {
+				list-style: none;
+				&:before {
+					content:'\2022';
+					display: block;
+					position: relative;
+					max-width: 0px;
+					max-height: 0px;
+					left: -20px;
+					top: -0px;
+					color: $brand-red;
+					font-size: 20px;
+				}
+			}
+			&.more-spacing {
+				li {
+					margin-bottom: $margin-large-vertical;
+				}
+			}
+		}
+		strong {
+			color: $brand-red;
+		}
+	}
+	h1 {
+		text-transform: uppercase;
+		font-size: 3.8em;
+		overflow: hidden;
+		text-align: left;
+		margin-top: 0;
+		line-height: 0.8;
+		width: 100%;
+		&.smaller {
+			font-size: 3.5em;
+		}
+		span {
+			position: relative;
+			&:after {
+				content: "";
+				position: absolute;
+				border-bottom: 5px solid $black;
+				width: 500%;
+				height: 5px;
+				top: 50%;
+				margin-top: 15px;
+				left: 100%;
+				margin-left: 15px;
+			}
+		}
+		@include respondto(up-to-tablet-landscape) {
+			border-bottom: 5px solid $black;
+			padding-bottom: .1em;
+			span {
+				&:after {
+					display: none;
+				}
+			}
+		}
+	}
+	.sharing {
+		float: none;
+		margin-top: 0em;
+		font-size: 0.75em;
+		margin-bottom: 1em;
+		display: inline-block;
+		@include gradient-vertical($start-color: #FFFFFF, $end-color: #DDDDDD, $start-percent: 0%, $end-percent: 100%);
+		@include respondto(desktop-and-bigger) {
+			float: right!important;
+			margin-top: 0em!important;
+			margin-bottom: -2em;
+		}
+		.btn {
+			@include gradient-vertical($start-color: #FFFFFF, $end-color: #DDDDDD, $start-percent: 0%, $end-percent: 100%);
+			font-family: $secondary-font-family;
+			padding: 7px 10px 3px;
+			font-size: 1.03em;
+			&:hover, &:focus, &:active {
+				@include gradient-vertical($start-color: #ffffff, $end-color: #cfcfcf, $start-percent: 0%, $end-percent: 100%);
+			}
+			&.share-facebook {
+				padding: 4px;
+				line-height: .5;
+				i {
+					color: #3d58a4;
+				}
+			}
+			&.share-twitter {
+				padding: 0;
+				line-height: .5;
+				i {
+					color: #3ecef1;
+				}
+			}
+			@include respondto(up-to-desktop) {
+				&.share-facebook, &.share-twitter, &.share-email, &.share-print {
+					padding: 2px 10px;
+					font-size: 16px;
+					span {
+						@include text-hide;
+					}
+				}
+				&.share-twitter {
+					padding: 0px;
+				}
+				&.share-facebook {
+					padding: 4px 10px;
+				}
+			}
+		}
+	}
+	img {
+		@include img-responsive;
+		margin-bottom: $margin-large-vertical;
+	}
+	p {
+		margin-bottom: $margin-large-vertical;
+		&.content-title {
+			margin-bottom: 0;
+		}
+		a {
+			text-decoration: underline;
+		}
+	}
+	dt, .content-title {
+		color: $brand-red;
+		text-transform: uppercase;
+	}
+	.content-subtitle {
+		color: $brand-red;
+	}
+	dd {
+		margin-bottom: 0.2em;
+	}
+	ol {
+		padding-left: 1.5em;
+		li {
+			margin-bottom: $margin-base-vertical;
+		}
+		ul {
+			list-style: disc;
+			padding-left: 0em;
+		}
+	}
+	.sub-item {
+		text-transform: none;
+	}
+	.deep {
+		margin-top: $margin-xlarge-vertical * 1.5;
+	}
+	table {
+		th {
+			background: $brand-red;
+			color: $white;
+			font-family: $headings-font-family;
+			text-transform: uppercase;
+			font-weight: 500;
+			font-size: 1.4em;
+			white-space: nowrap;
+			padding: 0.2em .4em 0;
+			vertical-align: middle;
+		}
+		td {
+			background-color: #404041;
+			background-color: rgba(0,0,0,.7);
+			color: $white;
+			font-weight: 500;
+			font-size: .75em;
+			vertical-align: middle;
+			line-height: 1.2;
+			padding: 0.35em .75em;
+			white-space: normal;
+			i {
+				position: relative;
+				top: 3px;
+			}
+		}
+		.first, .second {
+			white-space: nowrap;
+			text-transform: uppercase;
+			text-align: center;
+		}
+		&.compact {
+			th {
+				white-space: normal;
+				font-size: 1.2em;
+				line-height: 1.05;
+				min-width: 4em;
+			}
+		}
+	}
+}
+#year-long-tips {
+	background: $brand-gray url("../images/tips-metal-back.jpg") repeat-y top center;
+	border: solid 1px $white;
+	margin: $margin-xlarge-vertical auto;
+	padding: $padding-xlarge-vertical;
+	font-size: 60%;
+	display: table;
+	@include respondto(tablet-portrait) {
+		font-size: 65%;
+	}
+	@include respondto(tablet-landscape) {
+		font-size: 80%;
+	}
+	@include respondto(desktop) {
+		font-size: 85%;
+		padding: $padding-xlarge-vertical;
+	}
+	@include respondto(large-desktop) {
+		font-size: 100%;
+		padding: $padding-xlarge-vertical * 1.5;
+	}
+	#year-long-tips-inner {
+		display: table-cell;
+		vertical-align: middle;
+	}
+	h3 {
+		font-family: $secondary-font-family;
+		margin: 0;
+		vertical-align: middle;
+		text-align: left;
+	}
+	.btn {
+		font-size: .6em;
+		margin-left: $margin-base-vertical;
+		font-family: $secondary-font-family;
+		text-transform: none;
+		vertical-align: middle;
+	}
+	span.wrap-button {
+		text-align: center!important;
+		display: block;
+		@include respondto(tablet-landscape-and-bigger) {
+			display: inline-block;
+		}
+	}
+	span.wrap-text {
+	    display: inline-block;
+	    @extend .text-shadow;
+	    font-size: .7em;
+	    width: 70%;
+	    font-weight: 600;
+	    text-align: left;
+	    vertical-align: middle;
+	    @include respondto(up-to-large-tablet-portrait) {
+	    	width: 100%;
+	    	margin-bottom: .75em;
+	    }
+	    @include respondto(tablet-portrait) {
+	    	font-size: 0.7em;
+	    	width: 100%;
+	    	margin-bottom: .75em;
+	    }
+	    @include respondto(tablet-landscape) {
+	    	font-size: 0.5em;
+	    }
+	    @include respondto(desktop) {
+	    	font-size: .6em;
+	    }
+	    @include respondto(large-desktop) {
+	    	width: 79%;
+	    	font-size: .75em;
+	    }
+	}
+	footer {
+		font-family: $secondary-font-family;
+		font-size: 1.3em;
+	    margin-bottom: -20px;
+	    text-align: left;
+	    clear: both;
+	    @include respondto(up-to-large-tablet-portrait) {
+	    	margin-top: .75em;
+	    }
+	}
+}
+
+/* @end */
+
+/* @group Footer */
+
+#main-footer {
+	background-color: $brand-lt-brown;
+	background: #DFCEB1 url("../images/bullhead-faded.png") no-repeat top center;
+	background: rgba(235,221,197,.6) url("../images/bullhead-faded.png") no-repeat top center;
+	margin: $margin-xlarge-vertical auto;
+	padding: $padding-large-vertical $padding-xlarge-horizontal;
+	font-family: $secondary-font-family;
+	font-size: 130%;
+	
+	h2 {
+		@extend .secondary-title;
+		font-size: 1.5em;
+		border-bottom: 3px solid $black;
+		margin-bottom: $margin-large-vertical;
+		padding-bottom: $padding-base-vertical;
+	}
+	h3 {
+		@extend .secondary-title;
+		font-size: 1.4em;
+		border-bottom: 3px solid $black;
+		padding-bottom: .2em;
+		display: table;
+		width: 100%;
+		span {
+			display: table-cell;
+			vertical-align: bottom;
+		}
+	}
+	.facebook, .twitter, .instagram {
+		display: inline-block;
+		b {
+			color: $black;
+			&:hover, &:focus, &:active {
+				color: $brand-red!important;
+			}
+		}
+	}
+	.facebook b:before, .twitter b:before, .instagram b:before {
+		@include use-font-sprite;
+	}
+	.facebook b:before {
+		//background: url('../images/sprites/icon-facebook.png') no-repeat left top;
+		@include fonticon('icon-facebook');
+		height: 32px;
+		width: 32px;
+	}
+	.twitter b:before {
+		//background: url('../images/sprites/icon-twitter.png') no-repeat left top;
+		@include fonticon('icon-twitter');
+		height: 32px;
+		width: 32px;
+	}
+	.instagram b:before {
+		//background: url('../images/sprites/icon-instagram.png') no-repeat left top;
+		@include fonticon('icon-instagram');
+		height: 32px;
+		width: 32px;
+	}
+	@include respondto(376) {
+	.social-links {
+		width: 100%;
+		ul {
+			text-align: left;
+		}
+	}
+	}
+	.row.links {
+		ul {
+			li {
+				a {
+					color: $black;
+					display: block;
+					padding: $padding-small-vertical 0;
+					&:hover, &:focus, &:active {
+						color: $brand-primary
+					}
+				}
+			}
+		}
+	}
+	a {
+		text-decoration: none;
+	}
+	label {
+		font-weight: normal;
+	}
+	.join-button {
+		text-transform: none;
+	}
+	#learn-more {
+		a {
+			text-decoration: underline;
+			font-weight: 600;
+			color: $black;
+			&:hover, &:focus, &:active {
+				color: $brand-primary;
+			}
+		}
+	}
+	#language-location {
+		border-top: 2px solid $black;
+		border-bottom: 2px solid $black;
+		ul {
+			margin-top: 0;
+			margin-bottom: 0;
+			a {
+				color: $alt-link-color;
+				&:hover, &:focus, &:active {
+					color: $brand-primary
+				}
+			}
+		}
+		margin-bottom: $margin-large-vertical;
+	}
+	#copyright-privacy {
+		* {
+			display: inline-block;
+		}
+		
+		@include respondto(up-to-large-tablet-portrait) {
+			li {
+				display: block;
+				a {
+					padding: 0;
+					border: none;
+					display: block;
+				}
+			}
+		}
+		a {
+			text-decoration: underline;
+			border-left: 1px solid $black;
+			color: $black;
+			padding-left: $padding-base-horizontal;
+			&:hover, &:focus, &:active {
+				color: $brand-primary
+			}
+		}
+		.first {
+			a {
+				border-left: none;
+			}
+		}
+	}
+}
+
+/* @end */
+
+/* @group Admin */
+
+html {
+	height: 100%;
+}
+.admin {
+	 height: 100%;
+	 #main-content, #main-content-section {
+		height: 100%;
+	}
+	#logo {
+		text-align: center;
+	}
+	.panel-default {
+		opacity: 0.9;
+		margin:30px auto;
+		max-width: 400px;
+	}
+	.form-group.last {
+		margin-bottom:0px;
+	}
+	div.panel-body {
+		background-color: rgb(255, 255, 255);
+		background-color: rgba(255, 255, 255, 1);
+	}
+	.vcenter {
+		position: absolute;
+		top: calc(50% - 250px);
+		width: 100%;
+	}
+}
+
+/* @end */
+
+/* @group Content Specific */
+
+	/* @group Recipes */
+	
+.recipe-info {
+	margin-bottom: $margin-xlarge-vertical * .8;
+}
+.recipe {
+	#content-navigation {
+		ul {
+			li {
+				a {
+					@include respondto(up-to-desktop) {
+						min-height: 40px;
+					}
+				}
+			}
+		}
+	}
+}
+	
+	/* @end */
+
+	/* @group Skill on the Grill */
+
+.temperature-list {
+	clear: both;
+	width: 100%;
+	display: inline-block;
+	li {
+		@include make-xs-column(6);
+		text-align: center;
+		@include respondto(tablet-portrait-and-bigger) {
+			@include make-md-column(2.4);
+		}
+		span {
+			display: block;
+			font-family: $headings-font-family;
+			text-transform: uppercase;
+			font-weight: normal;
+			font-size: 1.2em;
+			line-height: 1.2;
+			color: $white;
+			background: url("../images/temperature-backgrounds.png") no-repeat 50% 0%;
+			@include background-size(100% 280px);
+		}
+		&.temp-medrare span {
+			background-position: 50% 25%;
+		}
+		&.temp-medium span {
+			background-position: 50% 50.2%;
+		}
+		&.temp-mediumwell span {
+			background-position: 50% 75.2%;
+		}
+		&.temp-well span {
+			background-position: 50% 100%;
+		}
+	}
+}
+.touch-list {
+	text-transform: uppercase;
+	font-size: .65em;
+	text-align: center;
+	span {
+		display: table;
+	    margin-bottom: -22px;
+	    text-align: center;
+	    vertical-align: bottom;
+	    width: 100%;
+		b {
+			color: $black;
+		    display: table-cell;
+		    vertical-align: bottom;
+		}
+	}
+	img {
+		margin: $margin-base-vertical*2 auto 0;
+	}
+}
+	
+	/* @end */
+
+	/* @group Grillers Creed */
+	
+.grillers-creed {
+	// background positions are in content background area
+	#main-content-section {
+		.container {
+			margin-top: 5.85em;
+			#content-background {
+			}
+		}
+	}
+	#content-start {
+		text-align: center;
+		margin: 1.6em auto 0;
+		@include respondto(tablet-portrait-and-bigger) {
+			width: 90%;
+		}
+		#title {
+			text-align: center;
+			font-size: 2.9em;
+			color: $brand-red;
+			margin: 0;
+			line-height: 1;
+			border: none!important;
+		}
+		#subtitle {
+			display: inline-block;
+			font-family: $headings-font-family;
+			font-size: 5.5em;
+			text-transform: uppercase;
+			color: $brand-red;
+			font-weight: normal;
+			margin: 0;
+			line-height: 0.8;
+			margin: -.05em auto $margin-xlarge-vertical;
+			border-bottom: 5px solid $brand-red;
+			strong {
+				font-weight: normal;
+			}
+		}
+		p {
+			font-weight: normal;
+		}
+	}
+	#main-content .sharing {
+		margin: $margin-large-vertical 0!important;
+	}
+}
+	
+	/* @end */
+
+	/* @group Grill us hotline */
+	
+.hotline {
+	// Colors change a bit for this page
+	$brand-orange: #E8762E;
+	$brand-dk-orange: #C05929;
+
+	#hotline-background {
+		background: #50221A url("../images/hotline-background.jpg");
+		@include background-size(cover);
+		color: $white;
+		padding: $padding-xlarge-vertical;
+	}
+	#content-background {
+		padding: 2em;
+	}
+	#content-start {
+		clear: right;
+		margin-top: 2em;
+		@include respondto(715) {
+			margin-top: 0em;
+		}
+	}
+	#main-content .sharing {
+		margin-top: -0em!important;
+		margin-bottom: $margin-large-vertical;
+	}
+	.wrap-content {
+		overflow: hidden;
+		font-weight: normal;
+		font-size: 0.90em;
+		@include respondto(715) {
+			clear: left;
+		}
+		b {
+			color: $brand-orange;
+		}
+		a {
+			color: $brand-dk-orange;
+			text-decoration: underline;
+		}
+		p {
+			@extend .text-shadow;
+		}
+	}
+	.wrap-video-container{
+		margin-top: $margin-large-vertical;
+		clear: left;
+		position: relative;
+		top: 0;
+		left: 0;
+		width: 640px;
+		max-width: 100%;
+	}
+}
+	
+	/* @end */
+
+	/* @group Sweepsteaks */
+	
+.sweepsteaks {
+	.sharing {
+		margin-bottom: $margin-large-vertical;
+	}
+	#content-start {
+		margin-top: 2.5em;
+		sup {
+			font-weight: 500;
+		}
+		strong {
+			text-transform: uppercase;
+			sup {
+				font-weight: 500;
+			}
+		}
+	}
+}
+
+	/* @end */
+
+	/* @group Tools of the trade */
+
+#fuel-chart {
+	td {
+		text-transform: uppercase;
+	}
+	.check {
+		font-size: 1.7em;
+		text-align: center;
+		padding: 0;
+		.glyphicon {
+			top: 3px;
+		}
+	}
+}
+
+	/* @end */
+
+/* @end */
+
+/* @group Register */
+
+.form-group {
+	margin-left: -15px;
+	input.form-control {
+		min-height: 34px;
+		height: auto;
+		background-color: #6B6A6D;
+		background-color: rgba(0,0,0,.5);
+		color: $white;
+		font-weight: 500;
+		font-family: $headings-font-family;
+		font-size: 1.2em;
+		&::-webkit-input-placeholder {
+		   color: $white;
+		}
+		&:-moz-placeholder { /* Firefox 18- */
+		   color: $white;  
+		}
+		&::-moz-placeholder {  /* Firefox 19+ */
+		   color: $white;  
+		}
+		&:-ms-input-placeholder {  
+		   color: $white;  
+		}
+	}
+}
+form {
+	.btn {
+		text-transform: uppercase;
+	}
+	label {
+		font-size: .8em;
+	}
+	.error {
+		font-size: 0.7em;
+	}
+}
+.register, .refer {
+	#content-start {
+		@include respondto(desktop-and-bigger) {
+			margin-top: $margin-xlarge-vertical * 1.2;
+		}
+		.btn {
+			font-size: 1.1em;
+			font-weight: 600;
+		}
+		small {
+			margin-left: -15px;
+			margin-top: .5em;
+			display: block;
+			font-size: .75em;
+		}
+		@include respondto(up-to-desktop) {
+			.img-md-collapse {
+				clear: left;
+				float: left;
+				margin: $margin-xlarge-vertical 0 0 -15px;
+			}
+		}
+	}
+	#register_file {
+		font-size: .7em;
+	}
+	.error {
+		position: absolute;
+	}
+	.clear {
+		display: inline-block;
+		width: 100%;
+		margin-left: 15px;
+	}
+	.form-group {
+		position: relative;
+		label.inside-label {
+			color: $white;
+			font-weight: 500;
+			font-family: $headings-font-family;
+			font-size: 1.2em;
+			position: absolute;
+			top: 50%;
+			margin-top: -0.7em;
+			margin-left: 15px;
+		}
+		input.form-control {
+			padding-left: 4.35em;
+		}
+	}
+	.see {
+		clear: both;
+		display: inline-block;
+		font-size: .8em;
+		text-align: right;
+		margin-top: -1.1em;
+		margin-left: -15px;
+		text-decoration: underline;
+	}
+}
+
+/* @end */
+
+/* @group Sitemap */
+
+.sitemap {
+	#main-content {
+		.sharing {
+			margin-top: 0!important;
+		}
+	}
+	#content-start {
+		table {
+			border-collapse: collapse;
+			background: none;
+			td {
+				background: none;
+				font-size: .95em;
+				font-weight: 600;
+				.lhead {
+					@extend .feature-title;
+					font-size: 2em;
+					text-shadow: none;
+					color: $black;
+					border-bottom: 3px solid;
+					margin-bottom: 0.25em;
+					font-weight: 500;
+				}
+				&.lbullet {
+					padding: 0!important;
+					margin: 0!important;
+					width: 0;
+				}
+			}
+		}
+	}
+}
+
+/* @end */
+
+/* @group Gallery */
+
+#main-content #orange-banner {
+	background: $brand-orange;
+	color: $white;
+	@extend .text-shadow;
+	font-size: 2.6em;
+	display: inline-block;
+	padding: 10px;
+	margin-bottom: -4px;
+	font-weight: 500;
+	text-transform: none;
+	width: auto!important;
+	strong {
+		font-weight: 600;
+	}
+}
+#main-content #content-start {
+	margin-top: $margin-xlarge-vertical;
+	.userImg {
+		padding-left: 0;
+		li {
+			height: 100%;
+			margin-bottom: $margin-xlarge-horizontal;
+			@include respondto(390) {
+			    width: 100%;
+			}
+			.wrap-col {
+				background: $white;
+				padding: $padding-large-vertical;
+			}
+			.wrap-inner-col {
+				overflow: hidden;
+			}
+			a {
+				background-position: center center;
+				background-repeat: no-repeat;
+				width:100%;
+				height:150px;
+				display: block;
+				max-width: 100%;
+				@include background-size(cover);
+				-webkit-transition: all 0.7s ease;
+				transition: all 0.7s ease;
+				@include respondto(desktop-and-bigger) {
+				    width:250px;
+				}
+			}
+			&:hover .wrap-inner-col a {
+				@include transform(scale(1.2) rotate(5deg));
+			}
+			h2 {
+				font-family: $headings-font-family;
+				font-size: 1.4em;
+			    font-weight: 500;
+			    margin-bottom: 0;
+			    margin-top: .5em;
+			}
+			p {
+				font-size: 0.8em;
+				font-weight: 500;
+			}
+		}
+	}
+	h2.userTitle {
+		margin:0px;
+		padding:0px;
+		width:100%;
+		float:left;
+		text-align:center;
+		padding:2% 0;
+		font-size:28px;
+	}
+	.adminImg {
+		ul {
+			list-style-type:none;
+			margin:0px 2%;
+			padding:0px;
+			li {
+				list-style-type:none;
+				margin:0 1% 2% 1%;
+				padding:5px;
+				float:left;
+				width:23%;
+				min-height:265px;
+				background-color: $white;
+				@include box-shadow(0 0 10px 0 rgba(0, 0, 0, 0.25));
+				position:relative;
+				img {
+					width:100%;
+					height:220px;
+					margin:0px;
+					padding:0px;
+				}
+				.desc {
+					font-family: $headings-font-family;
+					font-weight:normal;
+					font-size:22px;
+					text-transform:capitalize;
+					margin:0px;
+					padding:0px 0 0 0px;
+					text-align:center;
+					width:100%;
+					position:absolute;
+					bottom:4px;
+					a {
+						text-transform:capitalize;
+					}
+				}
+				p {
+					font-family: $headings-font-family;
+					font-weight:normal;
+					font-size:18px;
+					margin:0px;
+					padding:0px;
+					line-height:normal;
+				}
+			}
+		}
+	}
+	.holderRight{ margin:0 3% 15px 0!important;}
+	
+	/* image gallery pagination */
+	.holder {
+		margin: 15px 0;
+		float:right;
+		a {
+			font-size: 17px;
+			cursor: pointer;
+			margin: 0 5px;
+			color: #333;
+			&:hover {
+				background-color: #222;
+				color: #fff;
+			}
+			&.jp-previous {
+				margin-right: 15px;
+			}
+			&.jp-next {
+				margin-left: 15px;
+			}
+			&.jp-current, &.jp-current:hover { 
+				color: #FF4242;
+				font-weight: bold;
+			}
+			&.jp-disabled, &.jp-disabled:hover {
+				color: #bbb;
+			}
+			&.jp-current, &.jp-current:hover,
+			&.jp-disabled, &.jp-disabled:hover {
+				cursor: default; 
+				background: none;
+			}
+		}
+		span {
+			margin: 0 5px;
+		}
+	}
+}
+
+/* @end */
+
+/* @group Debug */
+#debug-box:before {
+	background: yellow;
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 9999999;
+
+@include respondto(phone) {
+	content: "phone";
+}
+@include respondto(small-phone) {
+	content: "small-phone";
+}
+@include respondto(tablet-portrait) {
+	content: "tablet-portrait";
+}
+@include respondto(large-tablet-portrait) {
+	content: "large-tablet-portrait";
+}
+@include respondto(tablet-landscape) {
+	content: "tablet-landscape";
+}
+@include respondto(desktop) {
+	content: "desktop";
+}
+@include respondto(large-desktop) {
+	content: "large-desktop";
+}
+}
+
+/* @end */
+
+/* @group From other team - Need to integrate code */
+
+/* register page */
+#register div{
+	margin-top: 1em;
+}
+.error{
+	margin-left: 10px;
+}	
+input:focus::-webkit-input-placeholder { color:transparent; }
+input:focus:-moz-placeholder { color:transparent; }                                        
+.progressUpload {
+	display:none;
+	position:relative;
+	width:400px;
+	border: 1px solid #ddd;
+	padding: 1px;
+	border-radius: 3px;
+}  
+.bar {
+	background-color: #84152f;
+	width:0%;
+	height:20px;
+	border-radius: 3px;
+}  
+.percent {
+    display: inline-block;
+    left: 46%;
+    position: absolute;
+    top: -3px;
+}
+
+
+/* @end */
+
+/* @group Popup */
+
+.black_overlay {
+	display: none;
+	position: fixed;
+	top: 0%;
+	left: 0%;
+	width: 100%;
+	height: 100%;
+	background-color: black;
+	-moz-opacity: 0.8;
+	opacity:.50;
+	filter: alpha(opacity=50);
+	z-index:1001;
+	
+}
+.white_content {
+	display: none;
+	position: fixed;
+	top: 30%;
+	left:20%;
+	width: 60%;
+	padding:20px;
+	background:url(../images/stone-content-background.jpg) repeat;
+	-webkit-box-shadow: 0px 0px 15px 0px rgba(50, 50, 50, 0.75);
+	-moz-box-shadow:    0px 0px 15px 0px rgba(50, 50, 50, 0.75);
+	box-shadow:         0px 0px 15px 0px rgba(50, 50, 50, 0.75);
+	z-index:1002;
+	color:#000000;
+	font-weight:normal;
+	text-align:left;
+	text-transform:none;
+	@include respondto(phone) {
+		width: 100%;
+	}
+	.btn {
+		margin-bottom: 1em;
+	}
+	p {
+		font-size:20px;
+		font-weight:bold;
+		line-height:26px;
+		margin:0px!important;
+		padding:0 0 25px 0px!important;
+		.seerules {
+			margin:0px;
+			padding:0px!important;
+			font-size:12px;
+			float:left;
+			width:100%;
+			a {
+				font-size:12px;
+				color:#000000;
+				&:hover{
+					text-decoration:none!important;
+				}
+			}
+		}
+	}
+	.wrap-share-icons {
+		white-space: nowrap;
+		display: inline-block;
+	}
+	.close {
+		float:right;
+		right:5px;
+		top:5px;
+		display:block;
+		position: absolute; 
+	}
+	.close img {
+		margin:5px;
+	}
+	.popup-icon{
+		display: inline-block;
+		margin-left: .75em;
+		position: relative;
+		top: 27px;
+	}
+}
+
+/* @end */
+
+
+
+
+h2.userTitle{ margin:0px; padding:0px; width:100%; float:left; text-align:center; padding:2% 0; font-size:28px;}
+.adminImg ul{ list-style-type:none; margin:0px 2%; padding:0px}
+.adminImg ul li{ list-style-type:none; margin:0 1% 2% 1%; padding:5px; float:left; width:23%; min-height:265px; background: none repeat scroll 0 0 #ffffff;box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.25); position:relative;}
+.adminImg ul li img{ width:100%; height:220px; margin:0px; padding:0px;}
+.adminImg ul li .desc{ font-family: 'garagegothicbold'; font-weight:normal; font-size:22px; text-transform:capitalize; margin:0px; padding:0px 0 0 0px; text-align:center; width:100%; position:absolute; bottom:4px;}
+.adminImg ul li .desc a{text-transform:capitalize; }
+.adminImg ul li p{font-family: 'garagegothicbold'; font-weight:normal; font-size:18px; margin:0px; padding:0px; line-height:normal}
+.holderRight{ margin:0 3% 15px 0;}
+
+.emailthanksmain .form-left{ float:left;}
+.emailthanksmain{ float:left; width:100%;}
+.emailThanks{ width:413px; float:right; background:url(../images/email-thanks.jpg) no-repeat; color:#FFFFFF; padding:24px 34px; min-height:539px; position:relative; top:87px;}
+.emailThanks h1{ margin:0px!important; padding:0px!important; font-size:53px!important; font-weight:normal!important; line-height:45px!important; text-transform:uppercase!important;}
+.emailThanksbottom{ position:absolute; bottom:20px; width:100%; float:left;}
+.email-btn{ background:#FF0000; background:#831a2e; font-size:20px; font-weight:bold; color:#FFFFFF; float:left; padding:4px 10px 1px 10px; margin-right:30px; text-transform:uppercase;}
+.email-btn:hover{ text-decoration:none; color:#FFFFFF;}
+.emailIcon{ float:left; width:100%; padding:25px 0 0 0}
+.emailIcon a{ float:left; margin-right:13px;}
+
+/* image gallery pagination */
+#loading{
+    width: 100%;
+    position: absolute;
+    top: 100px;
+    left: 600px;
+	margin-top:200px;
+}
+#container .pagination_image ul li.inactive,
+#container .pagination_image ul li.inactive:hover{
+    background-color:#ededed;
+    color:#bababa;
+    border:1px solid #bababa;
+    cursor: default;
+}
+#container .data ul li{
+    list-style: none;
+    font-family: verdana;
+    margin: 5px 0 5px 0;
+    color: #000;
+    font-size: 13px;
+}
+
+#container .pagination_image{
+    /*width: 800px;*/
+    height: 25px;
+}
+#container .pagination_image ul li{
+    list-style: none;
+    float: left;
+    border: 1px solid #84152f;
+    padding: 2px 6px 2px 6px;
+    margin: 0 3px 0 3px;
+    font-family: arial;
+    font-size: 14px;
+    color: #84152f;
+    font-weight: bold;
+    background-color: #f2f2f2;
+}
+#container .pagination_image ul li:hover{
+    color: #fff;
+    background-color: #84152f;
+    cursor: pointer;
+}
+.pagination_image{
+	border-radius: 0;
+	display: inline-block;
+	float: right;
+	margin: 20px 0;
+	padding-left: 0;
+}
+
+/* @end */

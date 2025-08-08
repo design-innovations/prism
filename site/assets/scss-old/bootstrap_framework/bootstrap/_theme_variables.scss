@@ -1,0 +1,77 @@
+// a flag to toggle asset pipeline / compass integration
+// defaults to true if twbs-font-path function is present (no function => twbs-font-path('') parsed as string == right side)
+
+//
+// Variables
+// --------------------------------------------------
+
+//== Colors
+//
+$black: 				#000;
+$white: 				#fff;
+
+$brand-gray: 			#767576;
+$brand-xlt-gray: 		#DFE0E2;
+$brand-lt-gray: 		#CDD1D7;
+$brand-dk-gray: 		#3A454C;
+$brand-lt-brown: 		#F5EEDF;
+$brand-brown: 			#AF9A70;
+$brand-red: 			#84152F;
+$brand-dk-red: 			#54001E;
+$brand-yellow: 			#f3f394;
+$brand-orange: 			#C05929;
+
+//== Scaffolding
+//
+//## Settings for some of the most global styles.
+
+//** Background color for `<body>`.
+$body-bg:               $brand-brown;
+
+$icon-font-path: "../fonts/bootstrap/";
+
+//== Typography
+//
+$font-family-sans-serif:  	'Muli', "Helvetica Neue", Helvetica, Arial, sans-serif;
+$headings-font-family:    	'garagegothicbold', "Helvetica Neue", Helvetica, Arial, sans-serif;
+$alt-headings-font-family:  'garagegothic_regularregular', "Helvetica Neue", Helvetica, Arial, sans-serif;
+$secondary-font-family: 	'Muli', "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+$alt-link-color:      		#6D655B;
+
+//== Components
+//
+$border-radius-base:        0px;
+$border-radius-large:       6px;
+$border-radius-small:       3px;
+
+$padding-xlarge-vertical:    20px !default;
+$padding-xlarge-horizontal:  28px !default;
+
+$margin-base-vertical:     $padding-base-vertical;
+$margin-base-horizontal:   $padding-base-horizontal;
+
+$margin-large-vertical:    $padding-large-vertical * 1.75;
+$margin-large-horizontal:  $padding-large-horizontal;
+
+$margin-xlarge-vertical:    $padding-large-vertical * 4;
+$padding-xlarge-vertical:   $padding-large-vertical * 2;
+
+$margin-xlarge-horizontal:    $padding-large-horizontal * 2;
+
+$margin-small-vertical:    $padding-small-vertical;
+$margin-small-horizontal:  $padding-small-horizontal;
+
+$btn-pprimary-color:              $white;
+$btn-primary-bg:                 $brand-red;
+$btn-primary-border:             $brand-dk-red;
+
+//== Media queries breakpoints
+//
+$phone:						$screen-phone;
+$tablet:				 	$screen-tablet;
+$desktop:				 	$screen-desktop;
+$lg-desktop:				$screen-lg-desktop;
+$phone-max:			 		$screen-xs-max;
+$tablet-max:				$screen-sm-max;
+$desktop-max:				$screen-md-max;
